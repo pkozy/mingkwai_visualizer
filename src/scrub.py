@@ -1,26 +1,16 @@
 import json
+import files
 import char_decomp
 
-def main():
-    OP_FILE = '../files/TBscrub.json'
-    IN_FILE = '../files/scrubbed.json'
+IN_FILE = '../files/dictionary.json'
+OP_FILE = '../files/scrubbed.json'
 
-    with open(IN_FILE, 'r') as source:
-        elements = json.load(source)
+with open(IN_FILE, 'r') as infile:
+    elements = json.load(infile)
 
-    opfile = open(OP_FILE, 'w')
+    with open(OP_FILE, 'w') as opfile:
+        opfile.write('[\n')
+        for el in elements:
+            opfile.write("{\"character\":\"" + char_decomp.getChar(el) + "\", \"decomposition\":\"" + char_decomp.getDecomp(el) + "\"},\n")
 
-    opfile.write("[\n")
-    for el in elements:
-        opfile.write(char_decomp.format(el, elements))
-    opfile.close()
-
-    ## remove comma
-    opfile = open(OP_FILE, 'ab')
-    opfile.seek(-2,2) 
-    opfile.truncate()
-    opfile.write(b"\n]")
-    opfile.close()
-
-if __name__ == "__main__":
-    main()
+    files.endList(OP_FILE)
