@@ -10,7 +10,14 @@ MK_BOTTOM_KEYS ="""
                 冂 月 灬 力刀 乚 儿 心 弋 寸 辰 木末 小 
                 足艮
                 """
+
+INDECOMPOSABLE = "⺀⺈⺌⺍⺗⺮⺼㔾一丨丶丿乙乚乛亅人亻入八冖凵刁匸厂厶又士夊女孑寸已幺廴廾弋弓心戈手旡毋母氏灬爫牙牛瓦疋矛罓而臼艹衤襾覀訁身辶釒鸟龜龶"
 IDC = "⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻"
+
+MK_CHARS_FILE ='../files/mk_dict.txt'
+
+with open(MK_CHARS_FILE, 'r') as mkfile:
+    MK_CHARS = mkfile.read()
 
 def format(element, elements):
     char = getChar(element)
@@ -27,7 +34,7 @@ def findTL(decomp, elements):
     left_most = getLeftMost(decomp)
     if (left_most == "？"):
         return left_most
-    if (MK_TOP_KEYS.find(left_most) != -1):
+    if (MK_TOP_KEYS.find(left_most) != -1 or INDECOMPOSABLE.find(left_most) != -1):
         return left_most
     return findTL(findDecomp(left_most, elements), elements)
 
@@ -35,7 +42,7 @@ def findBR(decomp, elements):
     right_most = getRightMost(decomp)
     if (right_most == "？"):
         return right_most
-    if (MK_BOTTOM_KEYS.find(right_most) != -1):
+    if (MK_BOTTOM_KEYS.find(right_most) != -1 or INDECOMPOSABLE.find(left_most) != -1):
         return right_most
     return findBR(findDecomp(right_most, elements), elements)
 
