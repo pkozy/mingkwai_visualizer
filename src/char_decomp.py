@@ -40,10 +40,11 @@ def findBR(decomp, elements):
     return findBR(findDecomp(right_most, elements), elements)
 
 
-## EXPECTS TBSCRUB
+## EXPECTS TBSCRUB ELEMENT
 def getTL(TBelement):
     return TBelement["top_left"]
 
+## EXPECTS TBSCRUB ELEMENT
 def getBR(TBelement):
     return TBelement["bottom_right"]
 
