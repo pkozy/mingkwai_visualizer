@@ -12,6 +12,7 @@ MK_BOTTOM_KEYS ="""
                 """
 
 INDECOMPOSABLE = "⺀⺈⺌⺍⺗⺮⺼㔾一丨丶丿乙乚乛亅人亻入八冖凵刁匸厂厶又士夊女孑寸已幺廴廾弋弓心戈手旡毋母氏灬爫牙牛瓦疋矛罓而臼艹衤襾覀訁身辶釒鸟龜龶"
+
 IDC = "⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻"
 
 MK_CHARS_FILE ='../files/mk_dict.txt'
@@ -42,7 +43,7 @@ def findBR(decomp, elements):
     right_most = getRightMost(decomp)
     if (right_most == "？"):
         return right_most
-    if (MK_BOTTOM_KEYS.find(right_most) != -1 or INDECOMPOSABLE.find(left_most) != -1):
+    if (MK_BOTTOM_KEYS.find(right_most) != -1 or INDECOMPOSABLE.find(right_most) != -1):
         return right_most
     return findBR(findDecomp(right_most, elements), elements)
 
