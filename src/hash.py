@@ -5,13 +5,13 @@ import os
 import scrubTB
 import char_decomp
 
-NUM_CHARS = 4641
-PATH = "../files/clean_TBscrub.json"
+NUM_CHARS = 3500
+PATH = "../files/clean_mkonly_TBscrub.json"
 
 def main():
     # ensure that we have a scrubbed file
     if (get_numlines(PATH) < NUM_CHARS):
-        scrub.main()
+        scrubTB.main()
 
     with open(PATH, "r") as file:
         elements = json.load(file)

@@ -15,8 +15,9 @@ def main():
     
     opfile.write("[\n")
     for el in elements:
+        #print(el)
         opfile.write(char_decomp.format(el, elements))
-    opfile.close()
+    opfile.close()  
 
     files.endList(OP_FILE)
     

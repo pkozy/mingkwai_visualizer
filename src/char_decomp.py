@@ -37,6 +37,9 @@ def findTL(decomp, elements):
         return left_most
     if (MK_TOP_KEYS.find(left_most) != -1 or INDECOMPOSABLE.find(left_most) != -1):
         return left_most
+    next_decomp = findDecomp(left_most, elements)
+    if next_decomp == None:
+        return left_most
     return findTL(findDecomp(left_most, elements), elements)
 
 def findBR(decomp, elements):
@@ -44,6 +47,9 @@ def findBR(decomp, elements):
     if (right_most == "？"):
         return right_most
     if (MK_BOTTOM_KEYS.find(right_most) != -1 or INDECOMPOSABLE.find(right_most) != -1):
+        return right_most
+    next_decomp = findDecomp(right_most, elements)
+    if next_decomp == None:
         return right_most
     return findBR(findDecomp(right_most, elements), elements)
 
