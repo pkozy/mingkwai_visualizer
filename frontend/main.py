@@ -1,36 +1,28 @@
-import pygame
+import tkinter as tk
 
-# pygame setup
-pygame.init()
-screen = pygame.display.set_mode((1280, 720))
+root = tk.Tk()
 
-running = True
+WIDTH = 1280
+HEIGHT = 720
+canvas = tk.Canvas(root, width=WIDTH, height=HEIGHT, bg="white")
+canvas.pack()
 
 KEY_RAD = 20
 BORDER = 100
 
-left_bound = BORDER
-right_bound = screen.get_width() - BORDER
-top_bound = BORDER
-bottom_bound = screen.get_height() - BORDER
+KEYBOARD_START = 300
 
-keyboard_start = top_bound + 300
+def on_click(event, item):
+    color = canvas.itemcget(item, "fill")
+    if (color == "black"):
+        canvas.itemconfig(item, fill="red")
+    else:
+        canvas.itemconfig(item, fill="black")
 
-def drawKey(x, y, r):
-    pygame.draw.circle(screen, "black", pygame.Vector2(x, y), r)
+for x in range(BORDER, WIDTH - BORDER, (WIDTH - 2 * BORDER) // 12):
+    for y in range(BORDER + KEYBOARD_START, HEIGHT - BORDER, (HEIGHT - 2 * BORDER - 300) // 5):
+        item = canvas.create_oval(x - KEY_RAD, y - KEY_RAD,
+                                  x + KEY_RAD, y + KEY_RAD, fill="black")
+        canvas.tag_bind(item, "<Button-1>", lambda e, i=item: on_click(e, i))
 
-screen.fill("white")
-
-for i in range(left_bound, right_bound, int((right_bound-left_bound) / 12)):
-    for j in range(keyboard_start, bottom_bound, int((bottom_bound-keyboard_start) / 5)):
-        drawKey(i, j, KEY_RAD)
-
-pygame.display.flip()
-
-while running:
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            running = False
-pygame.quit()
-
-
+root.mainloop()
