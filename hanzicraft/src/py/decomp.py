@@ -18,15 +18,18 @@ def getFormattedDecomp(char):
     decomp_str = str(decomp)
     return decomp_str.replace("\'", "\"")
 
-mk_chars = ""
-with open(INPUT, "r") as mk_file:
-    mk_chars = mk_file.read()
+print("DO NOT RUN: made manual changes to mk_decomp.json: most notably changing the 水 decomp to be more accurate as well as adding characters missing from mk_dict")
+# 
+# mk_chars = ""
+# with open(INPUT, "r") as mk_file:
+    # mk_chars = mk_file.read()
+# 
+# tb_op = open(OUTPUT, "w")
+# tb_op.write("[\n")
+# 
+# for char in mk_chars:
+    # tb_op.write(getFormattedDecomp(char) + ",\n")
+# 
+# tb_op.close()
+# files.endList(OUTPUT)
 
-tb_op = open(OUTPUT, "w")
-tb_op.write("[\n")
-
-for char in mk_chars:
-    tb_op.write(getFormattedDecomp(char) + ",\n")
-
-tb_op.close()
-files.endList(OUTPUT)

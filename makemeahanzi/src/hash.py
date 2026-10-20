@@ -4,13 +4,14 @@ import os
 
 import scrubTB
 import char_decomp
+import files
 
 NUM_CHARS = 3500
 PATH = "../files/clean_mkonly_TBscrub.json"
 
 def main():
     # ensure that we have a scrubbed file
-    if (get_numlines(PATH) < NUM_CHARS):
+    if (files.get_numlines(PATH) < NUM_CHARS):
         scrubTB.main()
 
     with open(PATH, "r") as file:
@@ -19,20 +20,12 @@ def main():
     TLhash = TL_hash(elements)
     BRhash = BR_hash(elements)
 
+    TL = TLhash["亻"] 
+    BR = BRhash["口"] 
 
-    print(TLhash["亻"])
-    print(BRhash["口"])
-    print(set(TLhash["亻"]) & set(BRhash["口"]))
+    print(intersect(TL, BR))
 
-def get_numlines(fpath):
-    if (os.path.exists(fpath)):
-        wc = subprocess.run(["wc", "-l", fpath], capture_output=True, text=True).stdout.strip()
 
-        wc = wc.split(".")[0]
-        wc.strip()
-    else:
-        wc = 0
-    return int(wc)
 
 def addEntry(table, key, new_data):
     if key in table:
@@ -53,6 +46,13 @@ def BR_hash(elements):
     for el in elements:
         addEntry(BRhash, char_decomp.getBR(el), char_decomp.getChar(el))
     return BRhash
+
+def intersect(str1, str2):
+    op = ""
+    for c in str1:
+        if (str2.find(c) != -1): # if its in str2
+            op += c
+    return op
 
 if __name__ == "__main__":
     main()

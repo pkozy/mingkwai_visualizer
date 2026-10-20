@@ -1,10 +1,15 @@
 import json
 import files
 import char_decomp
+import scrub
 
 def main():
     OP_FILE = '../files/mkonly_TBscrub.json'
     IN_FILE = '../files/mkonly_scrubbed.json'
+
+    ## make sure we have a scrubbed
+    if (files.get_numlines(IN_FILE) < 3500):
+        scrub.main()
 
     with open(IN_FILE, 'r') as source:
         elements = json.load(source)
