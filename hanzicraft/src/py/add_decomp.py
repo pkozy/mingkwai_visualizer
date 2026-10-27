@@ -17,6 +17,7 @@ def getFormattedDecomp(char):
     graph = "".join(decomp["graphical"])
     decomp["graphical"] = graph
     decomp_str = str(decomp)
+    decomp_str = decomp_str.replace(" ", "")
     return decomp_str.replace("\'", "\"")
 
 
