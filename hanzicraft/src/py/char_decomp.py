@@ -1,4 +1,5 @@
 import json
+from key import KEYS
 
 MK_TOP_KEYS =   """
                 忄木 扌 艹㇔㇒ ⺮ 人𠆢 亻 宀冖 雨⻗ 門田罒 目日 口
@@ -77,13 +78,13 @@ def findTL(char):
                     
                 # we've recursed down here after finding all the possible decomps. it can't be broken further, so check graphical
                 graph_decomp = findGraphicalDecomp(candidate)
-                for part in getLettersFrom(graph_decomp, len(graph_decomp), direction):
-                    graphKey = matchKey()
+                key = matchKey(graph_decomp, direction)
+                if key == None:
+                    raise Exception(f"this shouldn't happen! in findTL, we've gone as far as we can in treedecomps to {candidate}, but the graph_decomp={graph_decomp} didn't match any keys!!")
             else:
                 key = findTL(left)
 
     return key
-
 
 def findBR(tree_decomp, elements):
     return None
@@ -166,6 +167,7 @@ def getLettersFrom(string, size, direction):
     return parts
 
 
+print(findTL("話"))
 
 """
 METHOD:
