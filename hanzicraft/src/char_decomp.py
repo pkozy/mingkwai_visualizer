@@ -1,5 +1,6 @@
-import json
 from key import KEYS
+import add_tree_decomp
+import files
 
 ## CONSTANTS ##
 
@@ -9,15 +10,10 @@ MK_CHARS_FILE ='../../files/mk_dict.txt'
 GRAPHICAL_DECOMP_FILE = '../../files/mk_graph_decomps.json'
 TREE_DECOMP_FILE = '../../files/mk_tree_decomps.json'
 
-with open(MK_CHARS_FILE, 'r') as mkfile:
-    MK_CHARS = mkfile.read()
-with open(GRAPHICAL_DECOMP_FILE, 'r') as graphfile:
-    data = json.load(graphfile)
-    GRAPHICAL_DECOMPS = {el["character"] : el["graphical"] for el in data}
-    ONCE_DECOMPS = {el["character"] : el["once"] for el in data}
-with open(TREE_DECOMP_FILE, 'r') as treefile:
-    TREE_DECOMPS = {el["character"]: el["decomposition"] for el in json.load(treefile)}
-
+MK_CHARS = files.loadFile(MK_CHARS_FILE)
+GRAPHICAL_DECOMPS = files.loadGraphDecomp(GRAPHICAL_DECOMP_FILE)
+ONCE_DECOMPS = files.loadOnceDecomp(GRAPHICAL_DECOMP_FILE)
+TREE_DECOMPS = files.loadTreeDecomp(TREE_DECOMP_FILE)
 
 ## Technical ##
 
@@ -105,6 +101,9 @@ def cleanDecompToList(decomp, charsToRemove=""):
             clean.append(c)
     return clean
 
+
+## Technical Helpers ##
+
 # checks if any of the keys decomps match the char
 # returns key if it does, otherwise null
 def matchKey(char, direction):
@@ -138,6 +137,31 @@ def getLettersFrom(string, size, direction):
 
     return parts
 
+def findTreeDecomp(char):
+    decomp = TREE_DECOMPS.get(char)
+    if decomp == None:
+        if char not in MK_CHARS: # the error SHOULD come from the fact that its not an MKchar. if that isnt it, something weird is up
+            updateTreeDecomps(char) 
+        raise Exception("invalid char: " + char)
+    return decomp
+
+def updateTreeDecomps(char):
+    print(f"adding {char} to mk_dict and mk_tree_decomp.") 
+    add_tree_decomp.addChar(char)
+    TREE_DECOMPS = files.loadTreeDecomp(TREE_DECOMP_FILE)
+
+def findGraphicalDecomp(char):
+    decomp = GRAPHICAL_DECOMPS.get(char)
+    if decomp == None:
+        raise Exception("invalid char: " + char)
+    return decomp
+
+def findOnceDecomp(char):
+    decomp = ONCE_DECOMPS.get(char)
+    if decomp == None:
+        raise Exception("invalid char: " + char)
+    return decomp
+
 ## GENERIC GETTERS ##
 
 def getChar(element):
@@ -159,23 +183,7 @@ def getRightMost(tree_decomp):
 def gettree_decomp(element):
     return element["decomposition"]
 
-def findTreeDecomp(char):
-    decomp = TREE_DECOMPS.get(char)
-    if decomp == None:
-        raise Exception("invalid char: " + char)
-    return decomp
 
-def findGraphicalDecomp(char):
-    decomp = GRAPHICAL_DECOMPS.get(char)
-    if decomp == None:
-        raise Exception("invalid char: " + char)
-    return decomp
-
-def findOnceDecomp(char):
-    decomp = ONCE_DECOMPS.get(char)
-    if decomp == None:
-        raise Exception("invalid char: " + char)
-    return decomp
 
 ## EXPECTS TBSCRUB ELEMENT
 def getTL(TBelement):

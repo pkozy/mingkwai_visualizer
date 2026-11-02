@@ -1,5 +1,6 @@
 import os
 import subprocess
+import json
 
 def endList(fpath):   
     opfile = open(fpath, 'ab')
@@ -17,3 +18,21 @@ def get_numlines(fpath):
     else:
         wc = 0
     return int(wc)
+
+def loadFile(fname):
+    with open(fname, 'r') as file:
+        return file.read()
+
+def loadTreeDecomp(fname):
+    with open(fname, 'r') as treefile:
+        return {el["character"]: el["decomposition"] for el in json.load(treefile)}
+
+def loadGraphDecomp(fname):
+    with open(fname, 'r') as graphfile:
+        data = json.load(graphfile)
+        GRAPHICAL_DECOMPS = {el["character"] : el["graphical"] for el in data}
+
+def loadOnceDecomp(fname):
+    with open(fname, 'r') as graphfile: 
+        data = json.load(graphfile)
+        ONCE_DECOMPS = {el["character"] : el["once"] for el in data}

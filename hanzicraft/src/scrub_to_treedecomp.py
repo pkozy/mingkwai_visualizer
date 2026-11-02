@@ -8,17 +8,21 @@ INDECOMPOSABLE = "⺀⺈⺌⺍⺗⺮⺼㔾一丨丶丿乙乚乛亅人亻入八�
 MK_KEYS = "忄木 扌 艹㇔㇒⺮人𠆢亻宀冖雨⻗門田罒目日口弋丨⺌小㇗凵山廾川牛⺊𰀁十七丰龶𰀁土一厂丆又マ乙㇇几丁丅丌厂㇕尸冂囗丶氵丷八冫乂衤亠疒广㇒𰃦ノ㇛㇜厶⺈𠂉亅𠂇力爫㇒千戶𠂋𠂆八人乂丶厶女ノ丨十龶丰廾阝一土口囗凵冂月灬力乚儿心弋寸辰木末小"
 RADICAL = "一丨丶丿乙亅二亠人儿入八冂冖冫几凵刀力勹匕匚匸十卜卩厂厶又口囗土士夂夊夕大女子宀寸小尢尸屮山巛工己巾干幺广廴廾弋弓彐彡彳心戈戶手支攴文斗斤方无日曰月木欠止歹殳毋比毛氏气水火爪父爻爿片牙牛犬玄玉瓜瓦甘生用田疋疒癶白皮皿目矛矢石示禸禾穴立竹米糸缶网羊羽老而耒耳聿肉臣自至臼舌舛舟艮色艸虍虫血行衣襾見角言谷豆豕豸貝赤走足身車辛辰辵邑酉釆里金長門阜隶隹雨靑非面革韋韭音頁風飛食首香馬骨高髟鬥鬯鬲鬼魚鳥鹵鹿麥麻黃黍黑黹黽鼎鼓鼠鼻齊齒龍龜龠"
 
-with open(MK_CHARS_FILE, 'r') as mkfile:
-    MK_CHARS = mkfile.read()
+def main():
+    with open(MK_CHARS_FILE, 'r') as mkfile:
+        MK_CHARS = mkfile.read()
 
-with open(IN_FILE, 'r') as infile:
-    elements = json.load(infile)
+    with open(IN_FILE, 'r') as infile:
+        elements = json.load(infile)
 
-with open(OP_FILE, 'w') as opfile:
-    opfile.write('[\n')
-    for el in elements:
-        char = el["character"]
-        if (char in MK_CHARS or char in INDECOMPOSABLE or char in MK_KEYS or char in RADICAL): #if its in MK OR indecomposable OR an MK key OR a radical, its needed
-            opfile.write("{\"character\":\"" + char + "\", \"decomposition\":\"" + el["decomposition"] + "\"},\n")
-files.endList(OP_FILE)
+    with open(OP_FILE, 'w') as opfile:
+        opfile.write('[\n')
+        for el in elements:
+            char = el["character"]
+            if (char in MK_CHARS or char in INDECOMPOSABLE or char in MK_KEYS or char in RADICAL): #if its in MK OR indecomposable OR an MK key OR a radical, its needed
+                opfile.write("{\"character\":\"" + char + "\", \"decomposition\":\"" + el["decomposition"] + "\"},\n")
+    files.endList(OP_FILE)
+
+if __name__ == "__main__":
+    main()
 

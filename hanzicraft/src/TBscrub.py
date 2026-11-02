@@ -15,16 +15,24 @@ import char_decomp
 # print("recorded: " + str(count_recorded))
 
 """
-鄙
-雖
-逞
-唭
-鵑
-部
+唭 # Too rare 
 鄂
 鶚
 斝
 獸
+囓
+戢
+顎
+喫
+踰
+˥
+氎
+跼
+囅
+L
+劋
+嚚
+懸
 """
 
-print(char_decomp.findTL("鄙"))
+print(char_decomp.findTL('鄂'))
