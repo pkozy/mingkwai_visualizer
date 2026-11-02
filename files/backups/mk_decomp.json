@@ -5454,5 +5454,7 @@
 {"character":"𠂋","once":["⺁","一"],"radical":["⺁","一"],"graphical":["丿㇒一"]},
 {"character":"㔾","once":["乚","㇆"],"radical":["乚","㇆"],"graphical":["㇆乚"]},
 {"character":"囙","once":["囗","Noglyphavailable"],"radical":["囗","Noglyphavailable"],"graphical":["冂","一","匚"]},
-{"character":"黽","once":["Noglyphavailable","𦥑"],"radical":["黽"],"graphical":["一","乚","𦥑"]}
+{"character":"黽","once":["Noglyphavailable","𦥑"],"radical":["黽"],"graphical":["一","乚","𦥑"]},
+{"character":"𠱠","once":["口"],"radical":["𠱠"],"graphical":"𠱠"},
+{"character":"为","once":["力","⺀"],"radical":["力","⺀"],"graphical":"㇆丿⺀"}
 ]

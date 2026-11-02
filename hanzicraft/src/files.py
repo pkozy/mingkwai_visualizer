@@ -30,9 +30,9 @@ def loadTreeDecomp(fname):
 def loadGraphDecomp(fname):
     with open(fname, 'r') as graphfile:
         data = json.load(graphfile)
-        GRAPHICAL_DECOMPS = {el["character"] : el["graphical"] for el in data}
+        return  {el["character"] : el["graphical"] for el in data}
 
 def loadOnceDecomp(fname):
     with open(fname, 'r') as graphfile: 
         data = json.load(graphfile)
-        ONCE_DECOMPS = {el["character"] : el["once"] for el in data}
+        return  {el["character"] : el["once"] for el in data}

@@ -30,13 +30,16 @@ count_recorded = 0
 
 
 """
-逞
 唭
 斝
 囓
-選
 喫
 踰
+˥
+氎
+跼
+囅
+L
 """
 
-print(char_decomp.findTL('逞'))
+print(char_decomp.findTL('斝'))

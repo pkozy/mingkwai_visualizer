@@ -1,0 +1,25 @@
+
+"""
+METHOD:
+to get leftmost/rightmost
+    - if its in keys, return that key
+        - aka its in the decomp list
+    - else, get the tree_decomp
+        - if the decomp is a single ?
+            - get graphical decomp
+                - if one of the keys matches part of the graphical decomp, return that key
+                    - check the graphical decomp starting from the LEFT for TL, RIGHT for BR
+                - else, error
+        - get leftmost/rightmost
+            - if leftmost/rightmost is ?
+                - save the other chars as impossible
+                - get decomp_once of character. throw out the impossible and noglyphavailable, then take leftmost/rightmost, say candidate.
+                - if the candidate is a key
+                    - return that key
+                - else, repeat until decomp_once is the same as og.
+                - get graphical decomp
+                    - if one of the keys matches part of the graphical decomp, return that key
+                        - check the graphical decomp starting from the LEFT for TL, RIGHT for BR
+                    - else, error
+            - else, run again with leftmost/rightmost
+"""

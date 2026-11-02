@@ -16,5 +16,5 @@ decomposer = HanziDecomposer()
 from hanzipy.dictionary import HanziDictionary
 dictionary = HanziDictionary()
 
-print(decomposer.decompose("𦚏"))
+print(decomposer.decompose("斝"))
 
