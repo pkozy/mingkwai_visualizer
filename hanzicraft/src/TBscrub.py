@@ -1,7 +1,7 @@
 import char_decomp
 
-# count_skipped = 0
-# count_recorded = 0
+count_skipped = 0
+count_recorded = 0
 
 # for char in char_decomp.MK_CHARS:
 #     try:
@@ -11,28 +11,32 @@ import char_decomp
 #         print(char)
 #         count_skipped += 1
 
-# print("skipped: " + str(count_skipped))
-# print("recorded: " + str(count_recorded))
+# print("TL skipped: " + str(count_skipped))
+# print("TL recorded: " + str(count_recorded))
+
+# count_skipped = 0
+# count_recorded = 0
+
+# for char in char_decomp.MK_CHARS:
+#     try:
+#         char_decomp.findBR(char)
+#         count_recorded += 1
+#     except Exception:
+#         #print(char)
+#         count_skipped += 1
+
+# print("BR skipped: " + str(count_skipped))
+# print("BR recorded: " + str(count_recorded))
+
 
 """
-唭 # Too rare 
-鄂
-鶚
+逞
+唭
 斝
-獸
 囓
-戢
-顎
+選
 喫
 踰
-˥
-氎
-跼
-囅
-L
-劋
-嚚
-懸
 """
 
-print(char_decomp.findTL('鄂'))
+print(char_decomp.findTL('逞'))
