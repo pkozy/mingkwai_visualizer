@@ -5,9 +5,9 @@ from key import KEYS
 
 IDC = "⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻"
 
-MK_CHARS_FILE ='../../../files/mk_dict.txt'
-GRAPHICAL_DECOMP_FILE = '../../../files/mk_graph_decomps.json'
-TREE_DECOMP_FILE = '../../../files/mk_tree_decomps.json'
+MK_CHARS_FILE ='../../files/mk_dict.txt'
+GRAPHICAL_DECOMP_FILE = '../../files/mk_graph_decomps.json'
+TREE_DECOMP_FILE = '../../files/mk_tree_decomps.json'
 
 with open(MK_CHARS_FILE, 'r') as mkfile:
     MK_CHARS = mkfile.read()
@@ -185,9 +185,5 @@ def getTL(TBelement):
 def getBR(TBelement):
     return TBelement["bottom_right"]
 
-
-
-
-print(findTL("涓"))
 
 

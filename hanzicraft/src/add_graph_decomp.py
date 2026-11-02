@@ -8,7 +8,7 @@ dictionary = HanziDictionary()
 
 import files
 
-OUTPUT = "../../../files/mk_graph_decomps.json"
+OUTPUT = "../../files/mk_graph_decomps.json"
 
 
 

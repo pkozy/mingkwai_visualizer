@@ -5,7 +5,7 @@ class Key:
         self.coor = coor
     
     def isTop(self):
-        return self.coor[0] < 3
+        return self.coor[0] < 4
     def isBottom(self):
         return self.coor[0] > 3
 

@@ -15,11 +15,16 @@ import char_decomp
 # print("recorded: " + str(count_recorded))
 
 """
+鄙
 雖
 逞
-涓
 唭
 鵑
+部
+鄂
+鶚
+斝
+獸
 """
 
-print(char_decomp.findTL("涓"))
+print(char_decomp.findTL("鄙"))
