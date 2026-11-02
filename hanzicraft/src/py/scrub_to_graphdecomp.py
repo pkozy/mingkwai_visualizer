@@ -9,7 +9,7 @@ dictionary = HanziDictionary()
 import files
 
 INPUT = "../../../files/mk_dict.txt"
-OUTPUT = "../../../files/mk_decomp.json"
+OUTPUT = "../../../files/mk_graph_decomps.json"
 
 def getFormattedDecomp(char):
     decomp = decomposer.decompose(char)

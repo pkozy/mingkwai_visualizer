@@ -1,26 +1,13 @@
 import json
 from key import KEYS
 
-MK_TOP_KEYS =   """
-                忄木 扌 艹㇔㇒ ⺮ 人𠆢 亻 宀冖 雨⻗ 門田罒 目日 口
-                弋丨⺌小 ㇗凵山 廾川 牛⺊𰀁 十七丰龶𰀁 土 一厂丆 又マ乙㇇几 丁丅丌 厂 ㇕ 尸 冂囗
-                丶氵 丷八冫乂 衤 亠 疒 广 ㇒𰃦ノ ㇛㇜厶 ⺈𠂉 亅𠂇力 爫㇒千 戶𠂋𠂆  
-                """
-
-                # 2-10
-MK_BOTTOM_KEYS ="""
-                八 人 乂 丶 厶女ノ 丨 十龶丰廾 阝 一 土 口 囗 凵
-                冂 月 灬 力刀 乚 儿 心 弋 寸 辰 木末 小 
-                足艮
-                """
-
-INDECOMPOSABLE = "⺀⺈⺌⺍⺗⺮⺼㔾一丨丶丿乙乚乛亅人亻入八冖凵刁匸厂厶又士夊女孑寸已幺廴廾弋弓心戈手旡毋母氏灬爫牙牛瓦疋矛罓而臼艹衤襾覀訁身辶釒鸟龜龶"
+## CONSTANTS ##
 
 IDC = "⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻"
 
 MK_CHARS_FILE ='../../../files/mk_dict.txt'
-GRAPHICAL_DECOMP_FILE = '../../../files/mk_decomp.json'
-TREE_DECOMP_FILE = '../../../files/mkonly_scrubbed.json'
+GRAPHICAL_DECOMP_FILE = '../../../files/mk_graph_decomps.json'
+TREE_DECOMP_FILE = '../../../files/mk_tree_decomps.json'
 
 with open(MK_CHARS_FILE, 'r') as mkfile:
     MK_CHARS = mkfile.read()
@@ -31,63 +18,85 @@ with open(GRAPHICAL_DECOMP_FILE, 'r') as graphfile:
 with open(TREE_DECOMP_FILE, 'r') as treefile:
     TREE_DECOMPS = {el["character"]: el["decomposition"] for el in json.load(treefile)}
 
-def format(element, elements):
-    char = getChar(element)
-    tree_decomp = gettree_decomp(element)
-    top_left = findTL(tree_decomp, elements)
-    bottom_right = findBR(tree_decomp, elements)
-    op = "{\"character\":\"" + char + "\", \"top_left\":\"" + top_left + "\", \"bottom_right\":\"" + bottom_right + "\"},\n"
-    return op
 
-def getChar(element):
-    return element["character"]
+## Technical ##
 
 def findTL(char):
-    direction = "l"
+    return findExtreme("l", char)
 
-    ## check if the char matches any of the current keys
+def findBR(char):
+    return findExtreme("r", char)
+
+def findExtreme(direction, char):
     key = matchKey(char, direction)
-    if key == None: ## if its NOT a key
-        tree_decomp = findTreeDecomp(char)
+    if key != None:
+        return key
 
-        # SINGLE QUESTION MARK #
-        if (tree_decomp == "？"):
-            key = handleTreeQuestion(char)
+    tree_decomp = findTreeDecomp(char)
 
-        # NOT SINGLE Q MARK, GET LEFTMOST #
-        else:
-            leftmost = getLeftMost(tree_decomp)
+    # SINGLE QUESTION MARK #
+    if tree_decomp == "？":
+        return handleSingleQuestion(char, direction)
 
-            # LEFTMOST IS ? #
-            if leftmost == "？":
-                candidate = char
-                decomp_once = findOnceDecomp(candidate)
+    # NOT SINGLE Q MARK, GET EXTREME #
+    if direction == "l":
+        extreme = getLeftMost(tree_decomp)
+    else: # direction is r
+        extreme = getRightMost(tree_decomp)
 
-                while (decomp_once[0] != candidate):
-                    impossible = cleanTreeDecomp(tree_decomp, leftmost)
-                    clean_decomp_once = cleanDecompToList(decomp_once, impossible)
-                    if (len(clean_decomp) > 0):
-                        candidate = clean_decomp_once[0]
-                        candidateKey = matchKey(candidate, direction)
-                        if candidateKey != None:
-                            return candidateKey
-                        else:
-                            decomp_once = findOnceDecomp(candidate)
-                    else:
-                        raise Exception(f"this shouldn't happen! in findTL, the leftmost of {char} is ? but clean_decomp_once ({clean_decomp_once}) is empty!!")
-                    
-                # we've recursed down here after finding all the possible decomps. it can't be broken further, so check graphical
-                graph_decomp = findGraphicalDecomp(candidate)
-                key = matchKey(graph_decomp, direction)
-                if key == None:
-                    raise Exception(f"this shouldn't happen! in findTL, we've gone as far as we can in treedecomps to {candidate}, but the graph_decomp={graph_decomp} didn't match any keys!!")
-            else:
-                key = findTL(left)
+    # EXTREME IS ? #
+    if extreme == "？":
+        return handleQuestionAtExtreme(char, tree_decomp, extreme, direction)
 
+    return findExtreme(direction, extreme)
+
+"""
+To handle a tree decomposition that is a single question mark: 
+1) get graphical decomp
+2 ) if one of the keys matches part of the graphical decomp, return that key. else, error
+"""
+def handleSingleQuestion(char, direction):
+    graph_decomp = findGraphicalDecomp(char)
+    for graph_decomp_part in graph_decomp:
+        partKey = matchKey(graph_decomp_part, direction)
+        if partKey != None:
+            return partKey
+    raise Exception(f"this shouldn't happen! handleSingleQuestion({char}) has not matched any keys!")
+
+"""
+To handle question marks at the extremes
+- save the other chars as impossible
+    - get decomp_once of character. throw out the impossible and noglyphavailable, then take leftmost/rightmost, say candidate.
+    - if the candidate is a key
+        - return that key
+    - else, repeat until decomp_once is the same as og.
+    - get graphical decomp
+        - if one of the keys matches part of the graphical decomp, return that key
+            - check the graphical decomp starting from the LEFT for TL, RIGHT for BR
+        - else, error
+"""
+def handleQuestionAtExtreme(candidate, tree_decomp, extreme, direction):
+    decomp_once = findOnceDecomp(candidate)
+
+    while decomp_once[0] != candidate:
+        impossible = cleanDecompToList(tree_decomp, extreme)
+        clean_decomp_once = cleanDecompToList(decomp_once, impossible)
+
+        if not clean_decomp_once: ## if empty
+            raise Exception(f"this shouldn't happen! in findTL (handleQuestionAtExtreme), the leftmost of {char} is ? but clean_decomp_once ({clean_decomp_once}) is empty!!")
+
+        candidate = clean_decomp_once[0]
+        candidate_key = matchKey(candidate, direction)
+        if candidate_key != None:
+            return candidate_key
+        decomp_once = findOnceDecomp(candidate)
+
+    # can't be broken further, so check graphical
+    graph_decomp = findGraphicalDecomp(candidate)
+    key = matchKey(graph_decomp, direction)
+    if key is None:
+        raise Exception(f"this shouldn't happen! in findTL (handleQuestionAtExtreme), we've gone as far as we can in treedecomps to {candidate}, but the graph_decomp={graph_decomp} didn't match any keys!!")
     return key
-
-def findBR(tree_decomp, elements):
-    return None
 
 def cleanDecompToList(decomp, charsToRemove=""):
     clean = []
@@ -96,14 +105,43 @@ def cleanDecompToList(decomp, charsToRemove=""):
             clean.append(c)
     return clean
 
-def handleTreeQuestion(char, direction):
-    graph_decomp = findGraphicalDecomp(char)
-    partKey = matchKey(part, direction)
-    if partKey != None:
-        return partKey
-    raise Exception("this shouldn't happen! handleTreeQuestion({char}) has not matched any keys!")
+# checks if any of the keys decomps match the char
+# returns key if it does, otherwise null
+def matchKey(char, direction):
+    for key in KEYS:
+        if isValidForDirection(key, direction):
+            for decomp in key.decomp:
+                parts = getLettersFrom(char, len(decomp), direction)
+                if (decomp in parts):
+                    return key
+    return None
 
+def isValidForDirection(key, direction):
+    if direction == "l":
+        return key.isTop()
+    else:
+        return key.isBottom()
 
+# returns a list of chars in the string of the designated size
+# eg: getLettersFrom("12345", 2, "r") => ["45", "34". "23", "12"]
+def getLettersFrom(string, size, direction):
+    if direction not in ("l", "r"):
+        raise ValueError('direction must be "l" or "r"')
+
+    if size <= 0 or size > len(string):
+        return []
+
+    parts = [string[i:i + size] for i in range(len(string) - size + 1)]
+
+    if direction == "r":
+        parts.reverse()
+
+    return parts
+
+## GENERIC GETTERS ##
+
+def getChar(element):
+    return element["character"]
 
 def getLeftMost(tree_decomp):
     i = 0
@@ -124,75 +162,20 @@ def gettree_decomp(element):
 def findTreeDecomp(char):
     decomp = TREE_DECOMPS.get(char)
     if decomp == None:
-        print("invalid char: " + char)
+        raise Exception("invalid char: " + char)
     return decomp
 
 def findGraphicalDecomp(char):
     decomp = GRAPHICAL_DECOMPS.get(char)
     if decomp == None:
-        print("invalid char: " + char)
+        raise Exception("invalid char: " + char)
     return decomp
 
 def findOnceDecomp(char):
     decomp = ONCE_DECOMPS.get(char)
     if decomp == None:
-        print("invalid char: " + char)
+        raise Exception("invalid char: " + char)
     return decomp
-
-# checks if any of the keys decomps match the char
-# returns key if it does, otherwise null
-def matchKey(char, direction):
-    for key in KEYS:
-        for decomp in key.decomp:
-            parts = getLettersFrom(char, len(decomp), direction)
-            if (decomp in parts):
-                return key
-    return None
-
-
-# returns a list of chars in the string of the designated size
-# eg: getLettersFrom("12345", 2, "r") => ["45", "34". "23", "12"]
-def getLettersFrom(string, size, direction):
-    if direction not in ("l", "r"):
-        raise ValueError('direction must be "l" or "r"')
-
-    if size <= 0 or size > len(string):
-        return []
-
-    parts = [string[i:i + size] for i in range(len(string) - size + 1)]
-
-    if direction == "r":
-        parts.reverse()
-
-    return parts
-
-
-print(findTL("話"))
-
-"""
-METHOD:
-to get leftmost/rightmost
-    - if its in keys, return that key
-        - aka its in the decomp list
-    - else, get the tree_decomp
-        - if the decomp is a single ?
-            - get graphical decomp
-                - if one of the keys matches part of the graphical decomp, return that key
-                    - check the graphical decomp starting from the LEFT for TL, RIGHT for BR
-                - else, error
-        - get leftmost/rightmost
-            - if leftmost/rightmost is ?
-                - save the other chars as impossible
-                - get decomp_once of character. throw out the impossible and noglyphavailable, then take leftmost/rightmost, say candidate.
-                - if the candidate is a key
-                    - return that key
-                - else, repeat until decomp_once is the same as og.
-                - get graphical decomp
-                    - if one of the keys matches part of the graphical decomp, return that key
-                        - check the graphical decomp starting from the LEFT for TL, RIGHT for BR
-                    - else, error
-            - else, run again with leftmost/rightmost
-"""
 
 ## EXPECTS TBSCRUB ELEMENT
 def getTL(TBelement):
@@ -201,3 +184,10 @@ def getTL(TBelement):
 ## EXPECTS TBSCRUB ELEMENT
 def getBR(TBelement):
     return TBelement["bottom_right"]
+
+
+
+
+print(findTL("涓"))
+
+
