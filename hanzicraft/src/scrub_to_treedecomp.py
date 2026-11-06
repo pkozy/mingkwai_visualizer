@@ -14,6 +14,8 @@ def main():
 
     with open(IN_FILE, 'r') as infile:
         elements = json.load(infile)
+        ## incorrect decomps ##
+        
 
     with open(OP_FILE, 'w') as opfile:
         opfile.write('[\n')
@@ -21,6 +23,10 @@ def main():
             char = el["character"]
             if (char in MK_CHARS or char in INDECOMPOSABLE or char in MK_KEYS or char in RADICAL): #if its in MK OR indecomposable OR an MK key OR a radical, its needed
                 opfile.write("{\"character\":\"" + char + "\", \"decomposition\":\"" + el["decomposition"] + "\"},\n")
+
+        ## missing chars ##
+        opfile.write("{\"character\":\"" + "吅" + "\", \"decomposition\":\"" + "⿰口口" + "\"},\n")
+        opfile.write("{\"character\":\"" + "㗊" + "\", \"decomposition\":\"" + "⿱吅吅" + "\"},\n")
     files.endList(OP_FILE)
 
 if __name__ == "__main__":

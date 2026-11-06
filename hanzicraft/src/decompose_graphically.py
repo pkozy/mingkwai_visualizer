@@ -16,5 +16,13 @@ decomposer = HanziDecomposer()
 from hanzipy.dictionary import HanziDictionary
 dictionary = HanziDictionary()
 
-print(decomposer.decompose("斝"))
+def decompose(char):
+    return decomposer.decompose(char)
+
+def decompGraph(char):
+    return decompose(char)["graphical"]
+
+if __name__ == "__main__":
+    print(decompose(input()))
+
 

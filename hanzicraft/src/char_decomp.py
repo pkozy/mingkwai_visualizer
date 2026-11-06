@@ -1,6 +1,12 @@
 from key import KEYS
+
 import add_tree_decomp
 import files
+import decompose_graphically
+
+class KeyNotFoundException(Exception):
+    pass
+
 
 ## CONSTANTS ##
 
@@ -24,11 +30,20 @@ def findBR(char):
     return findExtreme("r", char)
 
 def findExtreme(direction, char):
+    #print(char)
     key = matchKey(char, direction)
     if key != None:
         return key
 
     tree_decomp = findTreeDecomp(char)
+    
+    if tree_decomp == None:
+        if char not in MK_CHARS: 
+        # the error SHOULD come from the fact that its not an MKchar. if that isnt it, something weird is up
+            updateTreeDecomps(char) 
+        else:
+            tree_decomp = decompose_graphically.decompGraph(char)
+        #raise Exception("invalid char: " + char)
 
     # SINGLE QUESTION MARK #
     if tree_decomp == "？":
@@ -57,7 +72,7 @@ def handleSingleQuestion(char, direction):
         partKey = matchKey(graph_decomp_part, direction)
         if partKey != None:
             return partKey
-    raise Exception(f"this shouldn't happen! handleSingleQuestion({char}) has not matched any keys!")
+    raise KeyNotFoundException(f"this shouldn't happen! handleSingleQuestion({char}) has not matched any keys!")
 
 """
 To handle question marks at the extremes
@@ -79,7 +94,7 @@ def handleQuestionAtExtreme(candidate, tree_decomp, extreme, direction):
         clean_decomp_once = cleanDecompToList(decomp_once, impossible)
 
         if not clean_decomp_once: ## if empty
-            raise Exception(f"this shouldn't happen! in findTL (handleQuestionAtExtreme), the leftmost of {char} is ? but clean_decomp_once ({clean_decomp_once}) is empty!!")
+            raise KeyNotFoundException(f"this shouldn't happen! in findTL (handleQuestionAtExtreme), the extreme of {candidate} is ? but clean_decomp_once ({clean_decomp_once}) is empty!!")
 
         candidate = clean_decomp_once[0]
         candidate_key = matchKey(candidate, direction)
@@ -91,7 +106,7 @@ def handleQuestionAtExtreme(candidate, tree_decomp, extreme, direction):
     graph_decomp = findGraphicalDecomp(candidate)
     key = matchKey(graph_decomp, direction)
     if key is None:
-        raise Exception(f"this shouldn't happen! in findTL (handleQuestionAtExtreme), we've gone as far as we can in treedecomps to {candidate}, but the graph_decomp={graph_decomp} didn't match any keys!!")
+        raise KeyNotFoundException(f"this shouldn't happen! in findExtreme (handleQuestionAtExtreme), we've gone as far as we can in treedecomps to {candidate}, but the graph_decomp={graph_decomp} didn't match any keys!!")
     return key
 
 def cleanDecompToList(decomp, charsToRemove=""):
@@ -138,12 +153,7 @@ def getLettersFrom(string, size, direction):
     return parts
 
 def findTreeDecomp(char):
-    decomp = TREE_DECOMPS.get(char)
-    if decomp == None:
-        if char not in MK_CHARS: # the error SHOULD come from the fact that its not an MKchar. if that isnt it, something weird is up
-            updateTreeDecomps(char) 
-        raise Exception("invalid char: " + char)
-    return decomp
+    return TREE_DECOMPS.get(char)
 
 def updateTreeDecomps(char):
     print(f"adding {char} to mk_dict and mk_tree_decomp.") 
@@ -153,13 +163,13 @@ def updateTreeDecomps(char):
 def findGraphicalDecomp(char):
     decomp = GRAPHICAL_DECOMPS.get(char)
     if decomp == None:
-        raise Exception("invalid char: " + char)
+        raise KeyNotFoundException("invalid char: " + char)
     return decomp
 
 def findOnceDecomp(char):
     decomp = ONCE_DECOMPS.get(char)
     if decomp == None:
-        raise Exception("invalid char: " + char)
+        raise KeyNotFoundException("invalid char: " + char)
     return decomp
 
 ## GENERIC GETTERS ##

@@ -1,45 +1,75 @@
 import char_decomp
+import files
 
-count_skipped = 0
-count_recorded = 0
+errorPath = "../../files/missingChars.txt"
+tbPath = "../../files/TBscrub.json"
 
-# for char in char_decomp.MK_CHARS:
-#     try:
-#         char_decomp.findTL(char)
-#         count_recorded += 1
-#     except Exception:
-#         print(char)
-#         count_skipped += 1
 
-# print("TL skipped: " + str(count_skipped))
-# print("TL recorded: " + str(count_recorded))
+def format(char):
+    top_left = char_decomp.findTL(char)
+    bottom_right = char_decomp.findBR(char)
+    op = "{\"character\":\"" + char + "\", \"top_left\":\"" + top_left.char + "\", \"bottom_right\":\"" + bottom_right.char + "\"},\n"
+    return op
 
-# count_skipped = 0
-# count_recorded = 0
 
-# for char in char_decomp.MK_CHARS:
-#     try:
-#         char_decomp.findBR(char)
-#         count_recorded += 1
-#     except Exception:
-#         #print(char)
-#         count_skipped += 1
+def writeTB():
+    tbFile = open(tbPath, 'w')
+    errFile = open(errorPath, 'w')
 
-# print("BR skipped: " + str(count_skipped))
-# print("BR recorded: " + str(count_recorded))
+    tbFile.write("[\n")
+
+    for char in char_decomp.MK_CHARS:
+        try:
+            op = format(char)
+            tbFile.write(op)
+        except (char_decomp.KeyNotFoundException, RecursionError):
+            errFile.write(char)
+    
+    tbFile.close()
+    files.endList(tbPath)
+
+    errFile.close()
+
+
+def countFailed():
+    count_skipped = 0
+    count_recorded = 0
+
+    print("TL skipped: " + str(count_skipped))
+    print("TL recorded: " + str(count_recorded))
+
+    for char in char_decomp.MK_CHARS:
+        try:
+            char_decomp.findTL(char)
+            count_recorded += 1
+        except char_decomp.KeyNotFoundException:
+            print(char)
+            count_skipped += 1
+
+    count_skipped = 0
+    count_recorded = 0
+
+    for char in char_decomp.MK_CHARS:
+        try:
+            char_decomp.findBR(char)
+            count_recorded += 1
+        except char_decomp.KeyNotFoundException:
+            print(char)
+            count_skipped += 1
+
+    print("BR skipped: " + str(count_skipped))
+    print("BR recorded: " + str(count_recorded))
 
 
 """
-唭
-斝
-囓
-喫
-踰
-˥
-氎
-跼
-囅
-L
+脚
+鼎
+盈
+戳
+奰
+腳
 """
+#print(char_decomp.findTL('脚'))
 
-print(char_decomp.findTL('斝'))
+if __name__ == "__main__":
+    writeTB()
