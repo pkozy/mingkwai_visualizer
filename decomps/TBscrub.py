@@ -1,10 +1,10 @@
 import char_decomp
 import files
 
-errorPath = "../../files/missingChars.txt"
-tbPath = "../../files/TBscrub.json"
-tlPath = "../../files/TLdict.json" 
-brPath = "../../files/BRdict.json"
+errorPath = "../files/missingChars.txt"
+tbPath = "../files/TBscrub.json"
+tlPath = "../files/TLdict.json" 
+brPath = "../files/BRdict.json"
 
 
 def format(char):

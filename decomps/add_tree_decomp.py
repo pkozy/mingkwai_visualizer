@@ -1,6 +1,6 @@
 import scrub_to_treedecomp
 
-MK_FILE = '../../files/mk_dict.txt'
+MK_FILE = '../files/mk_dict.txt'
 
 def addChar(char):
     with open(MK_FILE, 'ab') as mkfile:

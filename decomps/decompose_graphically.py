@@ -2,10 +2,10 @@ import json
 
 from key import Key
 
-INPUT = "../../files/mk_decomp.json"
+INPUT = "../files/mk_decomp.json"
 
-TOP_IN = "../../files/topkeys.txt"
-BOTTOM_IN = "../../files/bottomkeys.txt"
+TOP_IN = "../files/topkeys.txt"
+BOTTOM_IN = "../files/bottomkeys.txt"
 
 
 # import dictionary

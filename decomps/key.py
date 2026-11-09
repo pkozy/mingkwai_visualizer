@@ -85,5 +85,5 @@ KEYS = [
     Key("小", ["小"], (5,14))
 ]
 
-keyDict = {key.coor: key for key in KEYS}
+keyDict = {key.coor: key.char for key in KEYS}
 

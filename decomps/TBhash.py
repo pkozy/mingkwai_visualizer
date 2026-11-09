@@ -6,10 +6,18 @@ import TBscrub
 import char_decomp
 import files
 
+from key import getChar
+
 NUM_CHARS = 3000
-tbPath = "../../files/TBscrub.json"
-tlPath = "../../files/TLscrub.json"
-brPath = "../../files/BRscrub.json"
+tbPath = "../files/TBscrub.json"
+tlPath = "../files/TLscrub.json"
+brPath = "../files/BRscrub.json"
+
+with open(tlPath, 'r') as tlFile:
+    TLhash = json.load(tlFile)
+
+with open(brPath, 'r') as brFile:
+    BRhash = json.load(brFile)
 
 
 def genTables():
@@ -33,14 +41,11 @@ def genTables():
     brFile.close()
 
 
-def getPossibleChars(TLkey, BRkey):
-    with open(tlPath, 'r') as tlFile:
-        TLhash = json.load(tlFile)
+def getPossibleChars(tl_xy, br_xy):
+    print(f"TL char at {tl_xy} is {getChar(tl_xy[0], tl_xy[1])}")
+    print(f"BR char at {br_xy} is {getChar(br_xy[0], br_xy[1])}")
 
-    with open(brPath, 'r') as brFile:
-        BRhash = json.load(brFile)
-    
-    return intersect(TLhash[TLkey], BRhash[BRkey])
+    return intersect(TLhash[getChar(tl_xy[0], tl_xy[1])], BRhash[getChar(br_xy[0], br_xy[1])])
 
 def addEntry(table, key, new_data):
     if key in table:

@@ -12,9 +12,9 @@ class KeyNotFoundException(Exception):
 
 IDC = "⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻"
 
-MK_CHARS_FILE ='../../files/mk_dict.txt'
-GRAPHICAL_DECOMP_FILE = '../../files/mk_graph_decomps.json'
-TREE_DECOMP_FILE = '../../files/mk_tree_decomps.json'
+MK_CHARS_FILE ='../files/mk_dict.txt'
+GRAPHICAL_DECOMP_FILE = '../files/mk_graph_decomps.json'
+TREE_DECOMP_FILE = '../files/mk_tree_decomps.json'
 
 MK_CHARS = files.loadFile(MK_CHARS_FILE)
 GRAPHICAL_DECOMPS = files.loadGraphDecomp(GRAPHICAL_DECOMP_FILE)
