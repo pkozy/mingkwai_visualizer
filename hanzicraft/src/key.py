@@ -8,10 +8,12 @@ class Key:
         return self.coor[0] < 4
     def isBottom(self):
         return self.coor[0] > 3
-
     def __str__(self):
         return "Key " + str(self.coor) + ": " + self.char
 
+
+def getChar(x, y):
+    return keyDict[(y,x)]
 
 KEYS = [
     Key("忄木", ["忄", "木"], (1,1)),
@@ -82,3 +84,6 @@ KEYS = [
     Key("木末", ["木", "末"], (5,13)),
     Key("小", ["小"], (5,14))
 ]
+
+keyDict = {key.coor: key for key in KEYS}
+

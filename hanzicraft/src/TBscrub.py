@@ -3,6 +3,8 @@ import files
 
 errorPath = "../../files/missingChars.txt"
 tbPath = "../../files/TBscrub.json"
+tlPath = "../../files/TLdict.json" 
+brPath = "../../files/BRdict.json"
 
 
 def format(char):
