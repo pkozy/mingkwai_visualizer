@@ -29,12 +29,42 @@ KEYBOARD_START = HEIGHT //2
 
 FONT_SIZE = int(KEY_RAD)
 
+MAGICEYE_YCOOR = BORDER
+MAGICEYE_WIDTH = 4*FONT_SIZE + (FONT_SIZE//2)
+MAGICEYE_XCOOR = WIDTH - BORDER //2 - MAGICEYE_WIDTH
+
+MAGICEYE_PADDING = FONT_SIZE // 2
+print(MAGICEYE_PADDING)
+print(MAGICEYE_XCOOR)
+
+MAGICEYE_HEIGHT = 2*MAGICEYE_WIDTH + 4*MAGICEYE_PADDING
+
 numClicked = 0
 toFind = [0,0]
 
-def makeKey(xcoor, ycoor, x, y, char):
-    #print(f"xcoor: {xcoor}, ycoor: {ycoor}")
+def magicEye(possibleChars):
+    canvas.create_rectangle(MAGICEYE_XCOOR, MAGICEYE_YCOOR, 
+                            MAGICEYE_XCOOR+MAGICEYE_WIDTH, MAGICEYE_YCOOR+MAGICEYE_HEIGHT)
+    charCoors = []
+
+    step_x = (MAGICEYE_WIDTH - 2*MAGICEYE_PADDING)//2
+    step_y = (MAGICEYE_HEIGHT - 2*MAGICEYE_PADDING)//4
     
+    xcoor = MAGICEYE_XCOOR+ 2*MAGICEYE_PADDING
+    ycoor = MAGICEYE_YCOOR+ 2*MAGICEYE_PADDING
+
+    for i in range(2):
+        for j in range(4):
+            canvas.create_text(xcoor, ycoor, text="h") 
+            charCoors.append((xcoor,ycoor)) 
+            ycoor += step_y
+        xcoor += step_x
+        ycoor = MAGICEYE_YCOOR+ 2*MAGICEYE_PADDING
+    
+    for i in range(len(possibleChars)):
+        canvas.create_text(charCoors[i][0], charCoors[i][1], text=possibleChars[i], font=("TkDefaultFont", FONT_SIZE))
+
+def makeKey(xcoor, ycoor, x, y, char):    
     button = canvas.create_oval(xcoor - KEY_RAD, ycoor - KEY_RAD,
                               xcoor + KEY_RAD, ycoor + KEY_RAD, fill="black", tags = (x,y))
     text = canvas.create_text(xcoor, ycoor, text=char, fill="white", tags = (x, y))                          
@@ -64,10 +94,8 @@ def on_click(event, item):
 
 
 def printChar(tl, br):
-    possible = getPossibleChars(tl, br)
-    xcoor = CENTER
-    ycoor = BORDER
-    text = canvas.create_text(xcoor, ycoor, text=possible, font=("TkDefaultFont", FONT_SIZE))
+    possibleChars = getPossibleChars(tl, br)
+    magicEye(possibleChars)
 
 def changeColorButton(item):
     color = canvas.itemcget(item, "fill")
