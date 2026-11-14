@@ -17,10 +17,10 @@ root = tk.Tk()
 
 WIDTH = 1854
 HEIGHT = 1086
+AREA = WIDTH*HEIGHT
+
 CENTER = WIDTH //2
 
-canvas = tk.Canvas(root, width=WIDTH, height=HEIGHT, bg="white")
-canvas.pack(fill = tk.BOTH, expand = True)
 
 BORDER = HEIGHT // 10
 KEY_RAD = BORDER //3.5
@@ -34,10 +34,13 @@ MAGICEYE_WIDTH = 4*FONT_SIZE + (FONT_SIZE//2)
 MAGICEYE_XCOOR = WIDTH - BORDER //2 - MAGICEYE_WIDTH
 
 MAGICEYE_PADDING = FONT_SIZE // 2
-print(MAGICEYE_PADDING)
-print(MAGICEYE_XCOOR)
 
 MAGICEYE_HEIGHT = 2*MAGICEYE_WIDTH + 4*MAGICEYE_PADDING
+
+
+canvas = tk.Canvas(root, width=WIDTH, height=HEIGHT, bg="white")
+canvas.pack(fill = tk.BOTH, expand = True)
+
 
 numClicked = 0
 toFind = [0,0]
@@ -128,12 +131,33 @@ def makeKeyboard():
     makeKeyboardLine(ycoors[4], 5, 14)
 
 def on_resize(event):
-    global WIDTH, HEIGHT
+    global WIDTH, HEIGHT, AREA, CENTER, BORDER, KEY_RAD, KEYBOARD_START, FONT_SIZE, MAGICEYE_YCOOR, MAGICEYE_WIDTH, MAGICEYE_XCOOR, MAGICEYE_PADDING, MAGICEYE_HEIGHT
     if WIDTH == event.width and HEIGHT == event.height:
         return
     else:
+        print("im changin stuff")
         WIDTH = event.width
         HEIGHT = event.height
+
+        AREA = WIDTH*HEIGHT
+        CENTER = WIDTH //2
+
+        BORDER = HEIGHT // 10
+        print(BORDER)
+        KEY_RAD = BORDER //3.5
+        print(KEY_RAD)
+
+        KEYBOARD_START = HEIGHT //2
+
+        FONT_SIZE = int(KEY_RAD)
+
+        MAGICEYE_YCOOR = BORDER
+        MAGICEYE_WIDTH = 4*FONT_SIZE + (FONT_SIZE//2)
+        MAGICEYE_XCOOR = WIDTH - BORDER //2 - MAGICEYE_WIDTH
+
+        MAGICEYE_PADDING = FONT_SIZE // 2
+
+        MAGICEYE_HEIGHT = 2*MAGICEYE_WIDTH + 4*MAGICEYE_PADDING
     
     canvas.delete("all")
     makeKeyboard()
