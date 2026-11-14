@@ -53,19 +53,19 @@ def magicEye(possibleChars):
     step_x = (MAGICEYE_WIDTH - 2*MAGICEYE_PADDING)//2
     step_y = (MAGICEYE_HEIGHT - 2*MAGICEYE_PADDING)//4
     
-    xcoor = MAGICEYE_XCOOR+ 2*MAGICEYE_PADDING
+    xcoor = MAGICEYE_XCOOR+ 2*MAGICEYE_PADDING + step_x
     ycoor = MAGICEYE_YCOOR+ 2*MAGICEYE_PADDING
 
     for i in range(2):
         for j in range(4):
-            canvas.create_text(xcoor, ycoor, text="h") 
             charCoors.append((xcoor,ycoor)) 
             ycoor += step_y
-        xcoor += step_x
+        xcoor -= step_x
         ycoor = MAGICEYE_YCOOR+ 2*MAGICEYE_PADDING
     
     for i in range(len(possibleChars)):
         canvas.create_text(charCoors[i][0], charCoors[i][1], text=possibleChars[i], font=("TkDefaultFont", FONT_SIZE))
+        canvas.create_text(charCoors[i][0] - int(MAGICEYE_PADDING * 1.5), charCoors[i][1] + MAGICEYE_PADDING, text=str(i+1), font=("TkDefaultFont", FONT_SIZE // 3))
 
 def makeKey(xcoor, ycoor, x, y, char):    
     button = canvas.create_oval(xcoor - KEY_RAD, ycoor - KEY_RAD,
@@ -98,7 +98,7 @@ def on_click(event, item):
 
 def printChar(tl, br):
     possibleChars = getPossibleChars(tl, br)
-    magicEye(possibleChars)
+    magicEye(possibleChars[0:8])
 
 def changeColorButton(item):
     color = canvas.itemcget(item, "fill")
@@ -135,7 +135,6 @@ def on_resize(event):
     if WIDTH == event.width and HEIGHT == event.height:
         return
     else:
-        print("im changin stuff")
         WIDTH = event.width
         HEIGHT = event.height
 
@@ -143,9 +142,7 @@ def on_resize(event):
         CENTER = WIDTH //2
 
         BORDER = HEIGHT // 10
-        print(BORDER)
         KEY_RAD = BORDER //3.5
-        print(KEY_RAD)
 
         KEYBOARD_START = HEIGHT //2
 
