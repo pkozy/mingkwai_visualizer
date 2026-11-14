@@ -43,7 +43,7 @@ canvas.pack(fill = tk.BOTH, expand = True)
 
 
 numClicked = 0
-toFind = [0,0]
+toFind = [(0,0),(0,0)]
 
 def magicEye(possibleChars):
     canvas.create_rectangle(MAGICEYE_XCOOR, MAGICEYE_YCOOR, 
@@ -58,14 +58,15 @@ def magicEye(possibleChars):
 
     for i in range(2):
         for j in range(4):
-            charCoors.append((xcoor,ycoor)) 
+            charCoors.append((xcoor,ycoor))
+            canvas.create_text(xcoor - int(MAGICEYE_PADDING * 1.5), ycoor + MAGICEYE_PADDING, text=str(4*i+j+1), font=("TkDefaultFont", FONT_SIZE // 3)) 
             ycoor += step_y
         xcoor -= step_x
         ycoor = MAGICEYE_YCOOR+ 2*MAGICEYE_PADDING
     
     for i in range(len(possibleChars)):
         canvas.create_text(charCoors[i][0], charCoors[i][1], text=possibleChars[i], font=("TkDefaultFont", FONT_SIZE))
-        canvas.create_text(charCoors[i][0] - int(MAGICEYE_PADDING * 1.5), charCoors[i][1] + MAGICEYE_PADDING, text=str(i+1), font=("TkDefaultFont", FONT_SIZE // 3))
+        
 
 def makeKey(xcoor, ycoor, x, y, char):    
     button = canvas.create_oval(xcoor - KEY_RAD, ycoor - KEY_RAD,
@@ -132,6 +133,7 @@ def makeKeyboard():
 
 def on_resize(event):
     global WIDTH, HEIGHT, AREA, CENTER, BORDER, KEY_RAD, KEYBOARD_START, FONT_SIZE, MAGICEYE_YCOOR, MAGICEYE_WIDTH, MAGICEYE_XCOOR, MAGICEYE_PADDING, MAGICEYE_HEIGHT
+
     if WIDTH == event.width and HEIGHT == event.height:
         return
     else:
@@ -158,9 +160,12 @@ def on_resize(event):
     
     canvas.delete("all")
     makeKeyboard()
+    magicEye([])
 
 
 canvas.bind("<Configure>", on_resize)
+
 makeKeyboard()
+magicEye([])
 
 root.mainloop()
