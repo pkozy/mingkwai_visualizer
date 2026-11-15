@@ -81,12 +81,14 @@ def on_ME_click(e, i):
     canvas.create_text(xcoor, ycoor, text=i, font=("TkDefaultFont", FONT_SIZE))
 
     CURSOR += 1
+
+    on_reset_click()
     
 
 def makeKey(xcoor, ycoor, x, y, char):    
     button = canvas.create_oval(xcoor - KEY_RAD, ycoor - KEY_RAD,
                               xcoor + KEY_RAD, ycoor + KEY_RAD, fill="black", tags = (str(x),str(y), f"key_{x}_{y}"))
-    text = canvas.create_text(xcoor, ycoor, text=char, fill="white", tags = (str(x), str(y)))                          
+    text = canvas.create_text(xcoor, ycoor, text=char, fill="white", font=("TkDefaultFont", FONT_SIZE // 2), tags = (str(x), str(y)))                          
     canvas.tag_bind(button, "<Button-1>", lambda e, i=button: on_key_click(e, i))
 
 def on_key_click(event, item):
