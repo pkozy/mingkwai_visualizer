@@ -38,6 +38,8 @@ MAGICEYE_PADDING = FONT_SIZE // 2
 MAGICEYE_HEIGHT = 2*MAGICEYE_WIDTH + 4*MAGICEYE_PADDING
 
 
+CURSOR = 0
+
 canvas = tk.Canvas(root, width=WIDTH, height=HEIGHT, bg="white")
 canvas.pack(fill = tk.BOTH, expand = True)
 
@@ -65,16 +67,29 @@ def magicEye(possibleChars):
         ycoor = MAGICEYE_YCOOR+ 2*MAGICEYE_PADDING
     
     for i in range(len(possibleChars)):
-        canvas.create_text(charCoors[i][0], charCoors[i][1], text=possibleChars[i], font=("TkDefaultFont", FONT_SIZE))
+        me_char = canvas.create_text(charCoors[i][0], charCoors[i][1], text=possibleChars[i], font=("TkDefaultFont", FONT_SIZE), tags="ME_char")
+        canvas.tag_bind(me_char, "<Button-1>", lambda e, char = possibleChars[i]: on_ME_click(e, char))
         
+
+def on_ME_click(e, i):
+    global CURSOR
+    step = FONT_SIZE * 1.5
+
+    xcoor = BORDER + CURSOR * step
+    ycoor = BORDER
+
+    canvas.create_text(xcoor, ycoor, text=i, font=("TkDefaultFont", FONT_SIZE))
+
+    CURSOR += 1
+    
 
 def makeKey(xcoor, ycoor, x, y, char):    
     button = canvas.create_oval(xcoor - KEY_RAD, ycoor - KEY_RAD,
-                              xcoor + KEY_RAD, ycoor + KEY_RAD, fill="black", tags = (x,y))
-    text = canvas.create_text(xcoor, ycoor, text=char, fill="white", tags = (x, y))                          
-    canvas.tag_bind(button, "<Button-1>", lambda e, i=button: on_click(e, i))
+                              xcoor + KEY_RAD, ycoor + KEY_RAD, fill="black", tags = (str(x),str(y), f"key_{x}_{y}"))
+    text = canvas.create_text(xcoor, ycoor, text=char, fill="white", tags = (str(x), str(y)))                          
+    canvas.tag_bind(button, "<Button-1>", lambda e, i=button: on_key_click(e, i))
 
-def on_click(event, item):
+def on_key_click(event, item):
     global numClicked, toFind
     y = int(canvas.gettags("current")[1])
     if numClicked == 0:        
@@ -131,6 +146,45 @@ def makeKeyboard():
     makeKeyboardLine(ycoors[3], 4, 13)
     makeKeyboardLine(ycoors[4], 5, 14)
 
+def resetPressed():
+    xcoor = MAGICEYE_XCOOR
+    ycoor = MAGICEYE_YCOOR - BORDER//1.5
+    width = MAGICEYE_WIDTH
+    height = width //2
+
+    x_center = xcoor + (width //2)
+    y_center = ycoor + (height //2)
+
+    button = canvas.create_rectangle(xcoor, ycoor, xcoor + width, ycoor+height)
+    text = canvas.create_text(x_center , y_center, text="reset", font=("TkDefaultFont", FONT_SIZE))
+
+    canvas.tag_bind(button, "<Button-1>", lambda e, i=button: on_reset_click())
+    canvas.tag_bind(text, "<Button-1>", lambda e, i=button: on_reset_click())
+
+    magicEye([])
+
+
+def on_reset_click():
+    global numClicked, toFind
+
+    clicked_keys = [getKey(toFind[0]), getKey(toFind[1])]
+
+    for key in clicked_keys:
+        if key != None:
+            changeColorButton(key)
+
+    numClicked = 0
+    toFind = [(0,0),(0,0)]
+
+    canvas.delete("ME_char")
+
+def getKey(key_tag):
+    if key_tag != (0,0):
+        tag_str = f"key_{key_tag[0]}_{key_tag[1]}"
+        return canvas.find_withtag(tag_str)
+    return None
+    
+
 def on_resize(event):
     global WIDTH, HEIGHT, AREA, CENTER, BORDER, KEY_RAD, KEYBOARD_START, FONT_SIZE, MAGICEYE_YCOOR, MAGICEYE_WIDTH, MAGICEYE_XCOOR, MAGICEYE_PADDING, MAGICEYE_HEIGHT
 
@@ -161,11 +215,10 @@ def on_resize(event):
     canvas.delete("all")
     makeKeyboard()
     magicEye([])
+    resetPressed()
 
 
 canvas.bind("<Configure>", on_resize)
 
-makeKeyboard()
-magicEye([])
 
 root.mainloop()
