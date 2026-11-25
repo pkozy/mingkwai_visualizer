@@ -1,5 +1,6 @@
 import char_decomp
 import files
+from KeyNotFoundException import KeyNotFoundException
 
 errorPath = "../files/missingChars.txt"
 tbPath = "../files/TBscrub.json"
@@ -37,17 +38,18 @@ def countFailed():
     count_skipped = 0
     count_recorded = 0
 
-    print("TL skipped: " + str(count_skipped))
-    print("TL recorded: " + str(count_recorded))
+    
 
     for char in char_decomp.MK_CHARS:
         try:
             char_decomp.findTL(char)
             count_recorded += 1
-        except char_decomp.KeyNotFoundException:
-            print(char)
+        except KeyNotFoundException:
+            #print(char)
             count_skipped += 1
 
+    print("TL skipped: " + str(count_skipped))
+    print("TL recorded: " + str(count_recorded))
     count_skipped = 0
     count_recorded = 0
 
@@ -55,8 +57,8 @@ def countFailed():
         try:
             char_decomp.findBR(char)
             count_recorded += 1
-        except char_decomp.KeyNotFoundException:
-            print(char)
+        except KeyNotFoundException:
+            #print(char)
             count_skipped += 1
 
     print("BR skipped: " + str(count_skipped))
@@ -65,6 +67,7 @@ def countFailed():
 
 """
 脚
+
 鼎
 盈
 戳
@@ -74,4 +77,4 @@ def countFailed():
 #print(char_decomp.findTL('脚'))
 
 if __name__ == "__main__":
-    writeTB()
+    countFailed()   

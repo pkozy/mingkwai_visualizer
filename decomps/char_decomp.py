@@ -3,9 +3,7 @@ from key import KEYS
 import add_tree_decomp
 import files
 import decompose_graphically
-
-class KeyNotFoundException(Exception):
-    pass
+from KeyNotFoundException import KeyNotFoundException
 
 
 ## CONSTANTS ##

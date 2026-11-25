@@ -1,4 +1,5 @@
 import json
+from KeyNotFoundException import KeyNotFoundException
 
 from key import Key
 
@@ -17,7 +18,10 @@ from hanzipy.dictionary import HanziDictionary
 dictionary = HanziDictionary()
 
 def decompose(char):
-    return decomposer.decompose(char)
+    try:
+        return decomposer.decompose(char)
+    except RecursionError:
+        raise KeyNotFoundException("invalid character!")
 
 def decompGraph(char):
     return decompose(char)["graphical"]

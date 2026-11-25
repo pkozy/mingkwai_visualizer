@@ -40,7 +40,6 @@ def genTables():
     tlFile.close()
     brFile.close()
 
-
 def getPossibleChars(tl_xy, br_xy):
     print(f"TL char at {tl_xy} is {getChar(tl_xy[0], tl_xy[1])}")
     print(f"BR char at {br_xy} is {getChar(br_xy[0], br_xy[1])}")
