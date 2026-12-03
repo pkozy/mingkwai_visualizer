@@ -5458,5 +5458,6 @@
 {"character":"𠱠","once":["口"],"radical":["𠱠"],"graphical":"𠱠"},
 {"character":"为","once":["力","⺀"],"radical":["力","⺀"],"graphical":"㇆丿⺀"},
 {"character":"辶","once":["Noglyphavailable","㇝"],"radical":["辶"],"graphical":"丶㇆㇝"},
-{"character":"覀","once":["一", "罒"],"radical":["覀"],"graphical":"一罒"}
+{"character":"覀","once":["一", "罒"],"radical":["覀"],"graphical":"一罒"},
+{"character":"业","once":["Noglyphavailable","一"],"radical":["Noglyphavailable","丷","一"],"graphical":"丨丷一"}
 ]
