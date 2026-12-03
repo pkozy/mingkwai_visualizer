@@ -92,7 +92,6 @@ def handleQuestionAtExtreme(candidate, tree_decomp, extreme, direction):
         clean_decomp_once = cleanDecompToList(decomp_once, impossible)
 
         if not clean_decomp_once: ## if empty
-            print("hi")
             """ just try matching graphs to one of the keys """
             old_candidate = candidate
             if direction == "l":
