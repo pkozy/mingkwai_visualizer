@@ -58,5 +58,5 @@ def countFailed():
 #print(char_decomp.findTL('脚'))
 
 if __name__ == "__main__":
-    countFailed()   
-    #print(format("脚"))
+    #countFailed()   
+    print(format("鼎"))
