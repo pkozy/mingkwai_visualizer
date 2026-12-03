@@ -13,7 +13,9 @@ to get leftmost/rightmost
         - get leftmost/rightmost
             - if leftmost/rightmost is ?
                 - save the other chars as impossible
-                - get decomp_once of character. throw out the impossible and noglyphavailable, then take leftmost/rightmost, say candidate.
+                - get decomp_once of character. throw out the impossible and noglyphavailable
+			- if its now empty, set candidate as first/last from graphs
+			- otherwise candidate is leftmost/rightmost from the decomp_once.
                 - if the candidate is a key
                     - return that key
                 - else, repeat until decomp_once is the same as og.
