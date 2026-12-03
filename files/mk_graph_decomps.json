@@ -3388,7 +3388,7 @@
 {"character":"勤","once":["堇","力"],"radical":["廿","口","丨","王","力"],"graphical":"卄一口丨一一丨一㇆丿"},
 {"character":"也","once":["乚","Noglyphavailable"],"radical":["乚","㇆","丨"],"graphical":"乚㇆丨"},
 {"character":"兆","once":["儿","Noglyphavailable"],"radical":["儿","冫","Noglyphavailable"],"graphical":"丿乚丶㇀冫"},
-{"character":"非","once":["Noglyphavailable"],"radical":["非"],"graphical":"非"},
+{"character":"非","once":["Noglyphavailable"],"radical":["非"],"graphical":"丨一"},
 {"character":"鞫","once":["革","訇"],"radical":["革","勹","言"],"graphical":"卄一口丨一丨㇆㇒一丶二口"},
 {"character":"遭","once":["辶","曹"],"radical":["辶","艹","Noglyphavailable","二","凵","日"],"graphical":"丶㇆㇝艹丨二凵口一"},
 {"character":"順","once":["川","頁"],"radical":["川","頁"],"graphical":"川一丿口二八"},
@@ -5459,5 +5459,7 @@
 {"character":"为","once":["力","⺀"],"radical":["力","⺀"],"graphical":"㇆丿⺀"},
 {"character":"辶","once":["Noglyphavailable","㇝"],"radical":["辶"],"graphical":"丶㇆㇝"},
 {"character":"覀","once":["一", "罒"],"radical":["覀"],"graphical":"一罒"},
-{"character":"业","once":["Noglyphavailable","一"],"radical":["Noglyphavailable","丷","一"],"graphical":"丨丷一"}
+{"character":"业","once":["Noglyphavailable","一"],"radical":["Noglyphavailable","丷","一"],"graphical":"丨丷一"},
+{"character":"癶","once":["刁"],"radical":["癶"],"graphical":"癶"},
+{"character":"刁","once":["㇇","㇀"],"radical":["㇇","㇀"],"graphical":"㇇㇀"}
 ]
