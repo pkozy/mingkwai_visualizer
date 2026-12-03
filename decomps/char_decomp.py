@@ -92,9 +92,21 @@ def handleQuestionAtExtreme(candidate, tree_decomp, extreme, direction):
         clean_decomp_once = cleanDecompToList(decomp_once, impossible)
 
         if not clean_decomp_once: ## if empty
-            raise KeyNotFoundException(f"this shouldn't happen! in findTL (handleQuestionAtExtreme), the extreme of {candidate} is ? but clean_decomp_once ({clean_decomp_once}) is empty!!")
+            print("hi")
+            """ just try matching graphs to one of the keys """
+            old_candidate = candidate
+            if direction == "l":
+                candidate = findGraphicalDecomp(old_candidate)[0]
+            else:
+                candidate = findGraphicalDecomp(old_candidate)[-1]
+            if not candidate:
+                #print("hello?")
+                raise KeyNotFoundException(f"this shouldn't happen! in findTL (handleQuestionAtExtreme), the extreme of {old_candidate} is ? but clean_decomp_once ({clean_decomp_once}) is empty AND couldn't find graphical decomp ({findGraphicalDecomp(old_candidate)})!!")
+            elif candidate == old_candidate:
+                raise KeyNotFoundException(f"this shouldn't happen! in findTL (handleQuestionAtExtreme), the extreme of {old_candidate} is ? but clean_decomp_once ({clean_decomp_once}) is empty AND couldn't find graphical decomp ({findGraphicalDecomp(old_candidate)}) is the same as the candidate!!")
 
-        candidate = clean_decomp_once[0]
+        else:
+            candidate = clean_decomp_once[0]
         candidate_key = matchKey(candidate, direction)
         if candidate_key != None:
             return candidate_key
