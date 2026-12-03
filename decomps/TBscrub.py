@@ -2,11 +2,27 @@ import char_decomp
 import files
 from KeyNotFoundException import KeyNotFoundException
 
+
+# import decomposer
+import hanzipy
+from hanzipy.dictionary import HanziDictionary
+dictionary = HanziDictionary()
+
 errorPath = "../files/missingChars.txt"
 tbPath = "../files/TBscrub.json"
 tlPath = "../files/TLdict.json" 
 brPath = "../files/BRdict.json"
 
+
+def sortByFrequency(chars):
+    def freq(c):
+        try:
+            return dictionary.get_character_frequency(c)["number"]
+        except (KeyError, hanzipy.exceptions.NotAHanziCharacter) as e:
+            return 1000000
+    
+    return "".join(sorted(chars, key=freq))
+    
 
 def format(char):
     top_left = char_decomp.findTL(char)
@@ -19,6 +35,8 @@ def format(char):
 def countFailed():
     errFile = open(errorPath, 'w')
     errFile.write("")
+    
+    failed = ""
 
     count_skipped = 0
     count_recorded = 0
@@ -29,8 +47,11 @@ def countFailed():
             char_decomp.findTL(char)
             count_recorded += 1
         except KeyNotFoundException:
-            errFile.write(char)
+            failed += char
             count_skipped += 1
+
+    failed = sortByFrequency(failed)
+    errFile.write(failed)
 
     print("TL skipped: " + str(count_skipped))
     print("TL recorded: " + str(count_recorded))
@@ -58,5 +79,5 @@ def countFailed():
 #print(char_decomp.findTL('脚'))
 
 if __name__ == "__main__":
-    #countFailed()   
-    print(format("鼎"))
+    countFailed()   
+    #print(format("鼎"))

@@ -9,13 +9,9 @@ TOP_IN = "../files/topkeys.txt"
 BOTTOM_IN = "../files/bottomkeys.txt"
 
 
-# import dictionary
+# import decomposer
 from hanzipy.decomposer import HanziDecomposer
 decomposer = HanziDecomposer()
-
-# import decomposer
-from hanzipy.dictionary import HanziDictionary
-dictionary = HanziDictionary()
 
 def decompose(char):
     try:
