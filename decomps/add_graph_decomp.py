@@ -22,7 +22,7 @@ def getFormattedDecomp(char):
 
 
 
-char = input()
+char = input("enter char:")
 decomp = getFormattedDecomp(char)
 
 tb_op = open(OUTPUT, "ab")

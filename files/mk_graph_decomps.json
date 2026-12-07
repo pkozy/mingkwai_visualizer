@@ -5463,5 +5463,7 @@
 {"character":"癶","once":["刁"],"radical":["癶"],"graphical":"癶"},
 {"character":"刁","once":["㇇","㇀"],"radical":["㇇","㇀"],"graphical":"㇇㇀"},
 {"character":"學","once":["𦥯","子"],"radical":["臼","爻","冖","子"],"graphical":"臼爻冖㇇亅一"},
-{"character":"𦥯","once":["Noglyphavailable","冖"],"radical":["臼","爻","冖"],"graphical":"臼爻冖"}
+{"character":"𦥯","once":["Noglyphavailable","冖"],"radical":["臼","爻","冖"],"graphical":"臼爻冖"},
+{"character":"丩","once":["丨","㇙"],"radical":["丨","㇙"],"graphical":"丨㇙"},
+{"character":"㇙","once":["㇙"],"radical":["㇙"],"graphical":"㇙"}
 ]

@@ -14,13 +14,13 @@ tlPath = "../files/TLdict.json"
 brPath = "../files/BRdict.json"
 
 
-def sortByFrequency(chars):
-    def freq(c):
+def freq(c):
         try:
             return dictionary.get_character_frequency(c)["number"]
         except (KeyError, hanzipy.exceptions.NotAHanziCharacter) as e:
             return 1000000
-    
+
+def sortByFrequency(chars):
     return "".join(sorted(chars, key=freq))
     
 
@@ -52,6 +52,7 @@ def countFailed():
 
     failed = sortByFrequency(failed)
     errFile.write(failed)
+    errFile.write(str(freq(failed[0])))
 
     print("TL skipped: " + str(count_skipped))
     print("TL recorded: " + str(count_recorded))
