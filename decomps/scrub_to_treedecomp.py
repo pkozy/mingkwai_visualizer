@@ -24,7 +24,7 @@ def main():
             if (char in MK_CHARS or char in INDECOMPOSABLE or char in MK_KEYS or char in RADICAL): #if its in MK OR indecomposable OR an MK key OR a radical, its needed
                 ## misc checks
                 decomp = el["decomposition"]
-                decomp.replace("⺼", "月")
+                decomp = decomp.replace("⺼", "月")
 
                 if char == "然": decomp = "⿰⺈犬灬"
 
