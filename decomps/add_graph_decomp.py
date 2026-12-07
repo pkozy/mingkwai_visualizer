@@ -1,35 +1,23 @@
-# import dictionary
+import json
 from hanzipy.decomposer import HanziDecomposer
+
 decomposer = HanziDecomposer()
-
-# import decomposer
-from hanzipy.dictionary import HanziDictionary
-dictionary = HanziDictionary()
-
-import files
-
 OUTPUT = "../files/mk_graph_decomps.json"
 
-
-
-def getFormattedDecomp(char):
+def get_decomp(char):
     decomp = decomposer.decompose(char)
-    graph = "".join(decomp["graphical"])
-    decomp["graphical"] = graph
-    decomp_str = str(decomp)
-    decomp_str = decomp_str.replace(" ", "")
-    return decomp_str.replace("\'", "\"")
+    decomp["graphical"] = "".join(decomp["graphical"])
+    return decomp
 
-
+def dumps_compact(entry):
+    return json.dumps(entry, ensure_ascii=False, separators=(",", ":"))
 
 char = input("enter char:")
-decomp = getFormattedDecomp(char)
 
-tb_op = open(OUTPUT, "ab")
-tb_op.seek(-3,2) 
-tb_op.truncate()
-tb_op.write(b",\n" + getFormattedDecomp(char).encode() + b"\n]")
-tb_op.close()
+with open(OUTPUT, "r", encoding="utf-8") as f:
+    data = json.load(f)
 
+data.append(get_decomp(char))
 
-
+with open(OUTPUT, "w", encoding="utf-8") as f:
+    f.write("[\n" + ",\n".join(dumps_compact(d) for d in data) + "\n]")

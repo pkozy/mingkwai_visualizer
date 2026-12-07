@@ -2,7 +2,7 @@ import subprocess
 import json
 import os
 
-import TBscrub
+import findTB
 import char_decomp
 import files
 
@@ -74,5 +74,6 @@ def intersect(str1, str2):
     return op
 
 if __name__ == "__main__":
-    genTables()
+    #genTables()
+    
 
