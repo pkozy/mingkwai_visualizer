@@ -27,6 +27,7 @@ def main():
                 decomp = decomp.replace("⺼", "月")
 
                 if char == "然": decomp = "⿰⺈犬灬"
+                if char == "全": decomp = "⿱𠆢玉"
 
                 opfile.write("{\"character\":\"" + char + "\", \"decomposition\":\"" + decomp + "\"},\n")
 
