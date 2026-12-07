@@ -39,7 +39,8 @@ def findExtreme(direction, char):
         if char not in MK_CHARS: 
         # the error SHOULD come from the fact that its not an MKchar. if that isnt it, something weird is up
             print(f"hi wtf {char}")
-            updateTreeDecomps(char) 
+            #commenting this out bc i think we have everything we need in mk_dict
+            #updateTreeDecomps(char) 
         else:
             tree_decomp = decompose_graphically.decompGraph(char)
         #raise Exception("invalid char: " + char)
@@ -171,7 +172,6 @@ def updateTreeDecomps(char):
     TREE_DECOMPS = files.loadTreeDecomp(TREE_DECOMP_FILE)
 
 def findGraphicalDecomp(char):
-    if char == "⺼": char = "月"
     decomp = GRAPHICAL_DECOMPS.get(char)
     if decomp == None:
         raise KeyNotFoundException("invalid char: " + char)
