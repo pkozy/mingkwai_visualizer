@@ -30,6 +30,7 @@ def main():
                 if char == "全": decomp = "⿱𠆢玉"
                 if char == "犭": decomp = "⿻？？"
                 if char == "敢": decomp = "⿰⿱丅耳攵"
+                if char == "耳": decomp = "⿻丌二"
 
                 opfile.write("{\"character\":\"" + char + "\", \"decomposition\":\"" + decomp + "\"},\n")
 

@@ -38,13 +38,33 @@ def countFailed():
     
     failed = ""
 
+    # count_skipped = 0
+    # count_recorded = 0
+
+    # for char in char_decomp.MK_CHARS:
+    #     print(f"hi this is char {count_recorded + count_skipped} {char}")
+    #     try:
+    #         char_decomp.findTL(char)
+    #         count_recorded += 1
+    #     except KeyNotFoundException:
+    #         failed += char
+    #         count_skipped += 1
+
+    # failed = sortByFrequency(failed)
+    # errFile.write(failed)
+    # errFile.write(str(freq(failed[0])))
+
+    # print("TL skipped: " + str(count_skipped))
+    # print("TL recorded: " + str(count_recorded))
+    
+
     count_skipped = 0
     count_recorded = 0
 
     for char in char_decomp.MK_CHARS:
         print(f"hi this is char {count_recorded + count_skipped} {char}")
         try:
-            char_decomp.findTL(char)
+            char_decomp.findBR(char)
             count_recorded += 1
         except KeyNotFoundException:
             failed += char
@@ -54,21 +74,8 @@ def countFailed():
     errFile.write(failed)
     errFile.write(str(freq(failed[0])))
 
-    print("TL skipped: " + str(count_skipped))
-    print("TL recorded: " + str(count_recorded))
-    # count_skipped = 0
-    # count_recorded = 0
-
-    # for char in char_decomp.MK_CHARS:
-    #     try:
-    #         char_decomp.findBR(char)
-    #         count_recorded += 1
-    #     except KeyNotFoundException:
-    #         #print(char)
-    #         count_skipped += 1
-
-    # print("BR skipped: " + str(count_skipped))
-    # print("BR recorded: " + str(count_recorded))
+    print("BR skipped: " + str(count_skipped))
+    print("BR recorded: " + str(count_recorded))
 
     errFile.close()
 
