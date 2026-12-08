@@ -3635,7 +3635,7 @@
 {"character":"粘","once":["米","占"],"radical":["米","⺊","口"],"graphical":"一丨八丷丨一口"},
 {"character":"省","once":["少","目"],"radical":["小","丿","目"],"graphical":"亅八丿口二"},
 {"character":"患","once":["串","心"],"radical":["串","心"],"graphical":"串𠁼㇃"},
-{"character":"曳","once":["㇂","日","㇒"],"radical":["曳"],"graphical":"曳"},
+{"character":"曳","once":["日","㇂","㇒"],"radical":["曳"],"graphical":"曳"},
 {"character":"戎","once":["戈","𠂇"],"radical":["戈","𠂇"],"graphical":"戈𠂇"},
 {"character":"雀","once":["少","隹"],"radical":["小","丿","隹"],"graphical":"亅八丿㇒丨一二丨一丶"},
 {"character":"淼","once":["水"],"radical":["淼"],"graphical":"㇇亅冫㇇亅冫㇇亅冫"},
@@ -5488,5 +5488,15 @@
 {"character":"龹","once":["㇒","𠂇","八"],"radical":["二","丨","丷","八"],"graphical":"二丨丷八"},
 {"character":"釆","once":["爫","米"],"radical":["釆"],"graphical":"㇒一丨八丷"},
 {"character":"厷","once":["𠂇","厶"],"radical":["𠂇","厶"],"graphical":"𠂇㇛丶"},
-{"character":"㡀","once":["丨", "巾","No glyph available"],"radical":["巾","冫","No glyph available"],"graphical":"冂丨丶㇀冫"}
+{"character":"㡀","once":["丨","巾","Noglyphavailable"],"radical":["巾","冫","Noglyphavailable"],"graphical":"冂丨丶㇀冫"},
+{"character":"卪","once":["卩"],"radical":["卩","丶"],"graphical":"丨㇆"},
+{"character":"屰","once":["䒑","屮"],"radical":["丷","一","屮"],"graphical":"丷一丨凵"},
+{"character":"䒑","once":["丷","一"],"radical":["丷","一"],"graphical":"丷一"},
+{"character":"镸","once":["Noglyphavailable","厶"],"radical":["镸"],"graphical":"彐一㇛丶"},
+{"character":"巸","once":["𦣞","巳"],"radical":["匚","No glyph available","口","巳"],"graphical":"一㇗丨口丨匚乚"},
+{"character":"旡","once":["𡕒","乚"],"radical":["旡"],"graphical":"一丨㇜乚"},
+{"character":"䖝","once":["㇒","虫"],"radical":["㇒","虫"],"graphical":"㇒口丨𠂉"},
+{"character":"氶","once":["㇖","水"],"radical":["㇖","水"],"graphical":"㇖亅㇇冫"},
+{"character":"𤓯","once":["丅","八"],"radical":["一","丨","八"],"graphical":"一丨八"},
+{"character":"𦉫","once":["冂","No glyph available"],"radical":["冂","No glyph available"],"graphical":"冂丨"}
 ]
