@@ -738,7 +738,6 @@
 {"character":"鈔","once":["金","少"],"radical":["金","小","丿"],"graphical":"人一一丨一丷亅八丿"},
 {"character":"飢","once":["飠","几"],"radical":["人","丨","彐","乚","丶","丶","几"],"graphical":"人丨㇕二乚丶丶丿㇠"},
 {"character":"今","once":["亽","㇇"],"radical":["人","丶","㇇"],"graphical":"人丶㇇"},
-{"character":"釒","once":["金"],"radical":["釒"],"graphical":"釒"},
 {"character":"釣","once":["金","勺"],"radical":["金","勹","丶"],"graphical":"人一一丨一丷㇆㇒丶"},
 {"character":"逾","once":["辶","俞"],"radical":["辶","人","一","月","刂"],"graphical":"丶㇆㇝人一冂二亅丨"},
 {"character":"銅","once":["金","同"],"radical":["金","冂","一","口"],"graphical":"人一一丨一丷冂一口"},
@@ -1081,7 +1080,7 @@
 {"character":"鐵","once":["金","Noglyphavailable"],"radical":["金","土","戈","口","王"],"graphical":"人一一丨一丷一丨一戈口一一丨一"},
 {"character":"鋅","once":["金","辛"],"radical":["金","辛"],"graphical":"人一一丨一丷一丶丷一一丨"},
 {"character":"俞","once":["亼","刖"],"radical":["人","一","月","刂"],"graphical":"人一冂二亅丨"},
-{"character":"金","once":["全","丷"],"radical":["金"],"graphical":"人一一丨一丷"},
+{"character":"金","once":["全","丷"],"radical":["金"],"graphical":"𠆢一一丨一丷"},
 {"character":"鋪","once":["金","甫"],"radical":["金","十","用","丶"],"graphical":"人一一丨一丷一丨冂二丨丶"},
 {"character":"鍾","once":["金","重"],"radical":["金","㇒","十","里"],"graphical":"人一一丨一丷㇒一丨冂一丨一一丨一"},
 {"character":"館","once":["飠","官"],"radical":["人","丨","彐","乚","丶","丶","宀","㠯"],"graphical":"人丨㇕二乚丶丶冖丶㠯"},
@@ -5479,5 +5478,8 @@
 {"character":"㔿","once":["二","Noglyphavailable"],"radical":["二","Noglyphavailable"],"graphical":"一丨"},
 {"character":"㡭","once":["Noglyphavailable","Noglyphavailable"],"radical":["㇗","一","Noglyphavailable"],"graphical":"㇗一幺"},
 {"character":"叀","once":["𤰔","厶"],"radical":["十","二","丨","凵","厶"],"graphical":"一丨二丨凵㇛丶"},
-{"character":"𤰔","once":["十","由"],"radical":["十","二","丨","凵"],"graphical":"一丨二丨凵"}
+{"character":"𤰔","once":["十","由"],"radical":["十","二","丨","凵"],"graphical":"一丨二丨凵"},
+{"character":"釒","once":["金"],"radical":["釒"],"graphical":"𠆢一"},
+{"character":"习","once":["㇆","亠"],"radical":["㇆","亠"],"graphical":"㇆一丶"},
+{"character":"尢","once":["𠂇","乚"],"radical":["尢"],"graphical":"𠂇乚"}
 ]
