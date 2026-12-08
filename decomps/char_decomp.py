@@ -28,12 +28,13 @@ def findBR(char):
     return findExtreme("r", char)
 
 def findExtreme(direction, char):
-    #print(char)
+    #print(f"hello decomping {char}")
     key = matchKey(char, direction)
     if key != None:
         return key
 
     tree_decomp = findTreeDecomp(char)
+   # print(f"tree decomp is {tree_decomp}")
     
     if tree_decomp == None:
         if char not in MK_CHARS: 
@@ -55,6 +56,7 @@ def findExtreme(direction, char):
     else: # direction is r
         extreme = getRightMost(tree_decomp)
 
+    #print(f"ok extreme is {extreme}")
     # EXTREME IS ? #
     if extreme == "？":
         return handleQuestionAtExtreme(char, tree_decomp, extreme, direction)

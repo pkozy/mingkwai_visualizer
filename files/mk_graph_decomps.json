@@ -3697,7 +3697,7 @@
 {"character":"與","once":["Noglyphavailable","Noglyphavailable"],"radical":["臼","Noglyphavailable","丨","一","八"],"graphical":"臼己丨一八"},
 {"character":"肩","once":["户","月"],"radical":["户","月"],"graphical":"丨匚丶冂二"},
 {"character":"欣","once":["斤","欠"],"radical":["斤","欠"],"graphical":"丿㇒一丨⺈人"},
-{"character":"鳥","once":["Noglyphavailable","灬"],"radical":["鳥"],"graphical":"匚一㇉丶一灬"},
+{"character":"鳥","once":["Noglyphavailable","灬"],"radical":["鳥"],"graphical":"丶匚一㇉一灬"},
 {"character":"啟","once":["启","⺙"],"radical":["户","口","⺙"],"graphical":"丨匚丶口丿一乂"},
 {"character":"房","once":["户","方"],"radical":["户","方"],"graphical":"丨匚丶一丶丿㇆"},
 {"character":"扈","once":["户","邑"],"radical":["户","邑"],"graphical":"丨匚丶口丨匚丨乚"},
@@ -4475,7 +4475,7 @@
 {"character":"狡","once":["犭","交"],"radical":["犭","亠","八","乂"],"graphical":"㇁㇒一丶八乂"},
 {"character":"鳧","once":["鳥","几"],"radical":["鳥","几"],"graphical":"匚一㇉丶一灬丿㇠"},
 {"character":"臭","once":["自","犬"],"radical":["自","犬"],"graphical":"口二丶人一丶"},
-{"character":"烏","once":["Noglyphavailable","灬"],"radical":["Noglyphavailable","一","㇉","丶","灬"],"graphical":"匚一㇉丶灬"},
+{"character":"烏","once":["Noglyphavailable","灬"],"radical":["Noglyphavailable","一","㇉","丶","灬"],"graphical":"丶匚一㇉灬"},
 {"character":"彼","once":["彳","皮"],"radical":["彳","皮"],"graphical":"㇒丨丿㇆丨㇇㇏"},
 {"character":"舫","once":["舟","方"],"radical":["舟","方"],"graphical":"冂丶⺀一一丶丿㇆"},
 {"character":"皂","once":["白","七"],"radical":["白","乚","一"],"graphical":"口一㇒乚一"},
@@ -5481,5 +5481,12 @@
 {"character":"𤰔","once":["十","由"],"radical":["十","二","丨","凵"],"graphical":"一丨二丨凵"},
 {"character":"釒","once":["金"],"radical":["釒"],"graphical":"𠆢一"},
 {"character":"习","once":["㇆","亠"],"radical":["㇆","亠"],"graphical":"㇆一丶"},
-{"character":"尢","once":["𠂇","乚"],"radical":["尢"],"graphical":"𠂇乚"}
+{"character":"尢","once":["𠂇","乚"],"radical":["尢"],"graphical":"𠂇乚"},
+{"character":"⺙","once":["𠂉","乂"],"radical":["⺙"],"graphical":"丿一乂"},
+{"character":"𡗗","once":["𠂇","八"],"radical":["一","二","丨","八"],"graphical":"𠂇二丨八"},
+{"character":"𢦏","once":["土","戈"],"radical":["土","戈"],"graphical":"一丨一戈"},
+{"character":"龹","once":["㇒","𠂇","八"],"radical":["二","丨","丷","八"],"graphical":"二丨丷八"},
+{"character":"釆","once":["爫","米"],"radical":["釆"],"graphical":"㇒一丨八丷"},
+{"character":"厷","once":["𠂇","厶"],"radical":["𠂇","厶"],"graphical":"𠂇㇛丶"},
+{"character":"㡀","once":["丨", "巾","No glyph available"],"radical":["巾","冫","No glyph available"],"graphical":"冂丨丶㇀冫"}
 ]
