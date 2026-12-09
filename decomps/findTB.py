@@ -9,12 +9,10 @@ def format(char):
 
 char = input("enter char: ")
 
-print("TL ", end='')
-print(char_decomp.findTL(char))
+# print("TL ", end='')
+# print(char_decomp.findTL(char))
 
 
 print("BR ", end='')
-try:
-    print(char_decomp.findBR(char))
-except KeyNotFoundException:
-    print("error!")
+print(char_decomp.findBR(char))
+

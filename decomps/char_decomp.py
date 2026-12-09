@@ -34,7 +34,6 @@ def findExtreme(direction, char):
         return key
 
     tree_decomp = findTreeDecomp(char)
-   # print(f"tree decomp is {tree_decomp}")
     
     if tree_decomp == None:
         if char not in MK_CHARS: 
@@ -91,7 +90,11 @@ To handle question marks at the extremes
 def handleQuestionAtExtreme(candidate, tree_decomp, extreme, direction):
     decomp_once = findOnceDecomp(candidate)
 
-    while decomp_once[0] != candidate:
+    if direction == "l":
+        extremeIndex = 0
+    else: extremeIndex = -1
+
+    while decomp_once[extremeIndex] != candidate:
         impossible = cleanDecompToList(tree_decomp, extreme)
         clean_decomp_once = cleanDecompToList(decomp_once, impossible)
 
@@ -109,7 +112,7 @@ def handleQuestionAtExtreme(candidate, tree_decomp, extreme, direction):
                 raise KeyNotFoundException(f"this shouldn't happen! in findTL (handleQuestionAtExtreme), the extreme of {old_candidate} is ? but clean_decomp_once ({clean_decomp_once}) is empty AND couldn't find graphical decomp ({findGraphicalDecomp(old_candidate)}) is the same as the candidate!!")
 
         else:
-            candidate = clean_decomp_once[0]
+            candidate = clean_decomp_once[extremeIndex]
         candidate_key = matchKey(candidate, direction)
         if candidate_key != None:
             return candidate_key
