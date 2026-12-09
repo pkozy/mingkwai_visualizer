@@ -29,8 +29,25 @@ def double(decomp):
     decomp = decomp[:leftEnd]
 
     return decomp + decomp[1:leftEnd]
-    
 
+def fixMiscChar(char, decomp):
+    if char == "然": decomp = "⿰⺈犬灬"
+    if char == "全": decomp = "⿱𠆢玉"
+    if char == "犭": decomp = "⿻？？"
+    if char == "敢": decomp = "⿰⿱丅耳攵"
+    if char == "耳": decomp = "⿻丌二"
+    if char == "哉": decomp = "⿹⿱十戈口"
+    if char == "栽": decomp = "⿹⿱十戈木"
+    if char == "畿": decomp = "⿹⿱幺戈田"
+
+    if "⿹" in decomp and "灬" not in decomp:
+        partStart = decomp.index("⿹")
+        partEnd = getPartEnd(decomp[partStart:])+1
+        part = decomp[partStart:partEnd]
+        part = double(part)
+        decomp = decomp[:partStart] + part + decomp[partEnd:] 
+                
+    return decomp
 
 def main():
     with open(MK_CHARS_FILE, 'r') as mkfile:
@@ -39,7 +56,7 @@ def main():
     with open(IN_FILE, 'r') as infile:
         elements = json.load(infile)
         ## incorrect decomps ##
-        
+    
 
     with open(OP_FILE, 'w') as opfile:
         opfile.write('[\n')
@@ -50,23 +67,7 @@ def main():
                 decomp = el["decomposition"]
                 decomp = decomp.replace("⺼", "月")
 
-                if char == "然": decomp = "⿰⺈犬灬"
-                if char == "全": decomp = "⿱𠆢玉"
-                if char == "犭": decomp = "⿻？？"
-                if char == "敢": decomp = "⿰⿱丅耳攵"
-                if char == "耳": decomp = "⿻丌二"
-                if char == "哉": decomp = "⿹⿱十戈口"
-                if char == "栽": decomp = "⿹⿱十戈木"
-                if char == "畿": decomp = "⿹⿱幺戈田"
-
-
-                if "⿹" in decomp and "灬" not in decomp:
-                    partStart = decomp.index("⿹")
-                    partEnd = getPartEnd(decomp[partStart:])+1
-                    part = decomp[partStart:partEnd]
-                    part = double(part)
-                    decomp = decomp[:partStart] + part + decomp[partEnd:]  
-
+                decomp = fixMiscChar(char)
 
                 opfile.write("{\"character\":\"" + char + "\", \"decomposition\":\"" + decomp + "\"},\n")
 
