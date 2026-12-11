@@ -461,7 +461,7 @@
 {"character":"開","once":["門","开"],"radical":["門","一","廾"],"graphical":"門一廾"},
 {"character":"閥","once":["門","伐"],"radical":["門","亻","戈"],"graphical":"門㇒丨戈"},
 {"character":"闇","once":["門","音"],"radical":["門","音"],"graphical":"門一丶丷一口一"},
-{"character":"門","once":["𠁣"],"radical":["門"],"graphical":"門"},
+{"character":"門","once":["𠁣", "𠃛"],"radical":["門"],"graphical":"門"},
 {"character":"閂","once":["門","一"],"radical":["門","一"],"graphical":"門一"},
 {"character":"闓","once":["門","豈"],"radical":["門","山","豆"],"graphical":"門丨凵一口丷一"},
 {"character":"羅","once":["罒","維"],"radical":["罒","糹","隹"],"graphical":"口丨㇛丶丶㇒丨一二丨一丶"},
@@ -5499,5 +5499,7 @@
 {"character":"氶","once":["㇖","水"],"radical":["㇖","水"],"graphical":"㇖亅㇇冫"},
 {"character":"𤓯","once":["丅","八"],"radical":["一","丨","八"],"graphical":"一丨八"},
 {"character":"𦉫","once":["冂","No glyph available"],"radical":["冂","No glyph available"],"graphical":"冂丨"},
-{"character":"勹","once":["㇒","㇆"],"radical":["勹"],"graphical":"㇒㇆"}
+{"character":"勹","once":["㇒","㇆"],"radical":["勹"],"graphical":"㇒㇆"},
+{"character":"𠁣","once":["丨","彐"],"radical":["丨","彐"],"graphical":"丨㇕二"},
+{"character":"𠃛","once":["彐","丨"],"radical":["彐","丨"],"graphical":"彐丨"}
 ]
