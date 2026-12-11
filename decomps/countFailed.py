@@ -71,8 +71,9 @@ def countFailed():
             count_skipped += 1
 
     failed = sortByFrequency(failed)
-    errFile.write(failed)
     errFile.write(str(freq(failed[0])))
+    errFile.write(failed)
+
 
     print("BR skipped: " + str(count_skipped))
     print("BR recorded: " + str(count_recorded))
