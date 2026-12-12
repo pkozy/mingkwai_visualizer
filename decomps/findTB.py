@@ -9,8 +9,8 @@ def format(char):
 
 char = input("enter char: ")
 
-# print("TL ", end='')
-# print(char_decomp.findTL(char))
+print("TL ", end='')
+print(char_decomp.findTL(char))
 
 
 print("BR ", end='')

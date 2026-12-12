@@ -39,6 +39,8 @@ def fixMiscChar(char, decomp):
     if char == "哉": decomp = "⿹⿱十戈口"
     if char == "栽": decomp = "⿹⿱十戈木"
     if char == "畿": decomp = "⿹⿱幺戈田"
+    if char == "玉": decomp = "⿻王王"
+    if char == "尤": decomp = "⿻尢尢"
 
     if "⿹" in decomp and "灬" not in decomp:
         partStart = decomp.index("⿹")
@@ -46,6 +48,23 @@ def fixMiscChar(char, decomp):
         part = decomp[partStart:partEnd]
         part = double(part)
         decomp = decomp[:partStart] + part + decomp[partEnd:] 
+    """
+    if "⿺" in decomp:
+        firstCompStart = decomp.index("⿺")
+        firstCompEnd = getPartEnd(decomp[firstCompStart:]) + 1
+
+        firstComp = decomp[firstCompStart:firstCompEnd]
+        if firstComp[0] in "廴乚辶":
+            decomp = swap()
+
+    
+    if "⿺" in decomp
+        check if first component is an enclosure: ie that fucker 㡭 on the left 
+        or 廴, 乚, 辶
+        if it is, SWAP!!!
+
+        if the first component has one of those fuckers as ITS br, then make the branches of ⿺ be (1) TL of first (2) BR of first (enclosure)
+    """
                 
     return decomp
 
@@ -67,7 +86,7 @@ def main():
                 decomp = el["decomposition"]
                 decomp = decomp.replace("⺼", "月")
 
-                decomp = fixMiscChar(char)
+                decomp = fixMiscChar(char, decomp)
 
                 opfile.write("{\"character\":\"" + char + "\", \"decomposition\":\"" + decomp + "\"},\n")
 
