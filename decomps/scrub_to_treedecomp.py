@@ -48,6 +48,7 @@ def fixMiscChar(char, decomp):
     if char == "畿": decomp = "⿹⿱幺戈田"
     if char == "玉": decomp = "⿻王王"
     if char == "尤": decomp = "⿻尢尢"
+    if char == "年": decomp = "⿻⿻㇒干？"
 
     if "⿹" in decomp and "灬" not in decomp:
         partStart = decomp.index("⿹")
