@@ -8,7 +8,7 @@ from KeyNotFoundException import KeyNotFoundException
 
 ## CONSTANTS ##
 
-IDC = "⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻"
+IDC = "⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻x"
 
 MK_CHARS_FILE ='../files/mk_dict.txt'
 GRAPHICAL_DECOMP_FILE = '../files/mk_graph_decomps.json'
@@ -28,7 +28,7 @@ def findBR(char):
     return findExtreme("r", char)
 
 def findExtreme(direction, char):
-    #print(f"hello decomping {char}")
+    #aprint(f"hello decomping {char}")
     key = matchKey(char, direction)
     if key != None:
         return key

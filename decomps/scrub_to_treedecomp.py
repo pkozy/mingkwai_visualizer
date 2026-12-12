@@ -1,5 +1,8 @@
 import json
 import files
+import char_decomp
+from key import Key
+from KeyNotFoundException import KeyNotFoundException
 
 IN_FILE = '../files/dictionary.json'
 OP_FILE = '../files/mk_tree_decomps.json' 
@@ -7,7 +10,11 @@ MK_CHARS_FILE ='../files/mk_dict.txt'
 INDECOMPOSABLE = "⺀⺈⺌⺍⺗⺮⺼㔾一丨丶丿乙乚乛亅人亻入八冖凵刁匸厂厶又士夊女孑寸已幺廴廾弋弓心戈手旡毋母氏灬爫牙牛瓦疋矛罓而臼艹衤襾覀訁身辶釒鸟龜龶"
 MK_KEYS = "忄木 扌 艹㇔㇒⺮人𠆢亻宀冖雨⻗門田罒目日口弋丨⺌小㇗凵山廾川牛⺊𰀁十七丰龶𰀁土一厂丆又マ乙㇇几丁丅丌厂㇕尸冂囗丶氵丷八冫乂衤亠疒广㇒𰃦ノ㇛㇜厶⺈𠂉亅𠂇力爫㇒千戶𠂋𠂆八人乂丶厶女ノ丨十龶丰廾阝一土口囗凵冂月灬力乚儿心弋寸辰木末小"
 RADICAL = "一丨丶丿乙亅二亠人儿入八冂冖冫几凵刀力勹匕匚匸十卜卩厂厶又口囗土士夂夊夕大女子宀寸小尢尸屮山巛工己巾干幺广廴廾弋弓彐彡彳心戈戶手支攴文斗斤方无日曰月木欠止歹殳毋比毛氏气水火爪父爻爿片牙牛犬玄玉瓜瓦甘生用田疋疒癶白皮皿目矛矢石示禸禾穴立竹米糸缶网羊羽老而耒耳聿肉臣自至臼舌舛舟艮色艸虍虫血行衣襾見角言谷豆豕豸貝赤走足身車辛辰辵邑酉釆里金長門阜隶隹雨靑非面革韋韭音頁風飛食首香馬骨高髟鬥鬯鬲鬼魚鳥鹵鹿麥麻黃黍黑黹黽鼎鼓鼠鼻齊齒龍龜龠"
-IDC = "⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻"
+IDC = "⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻x"
+bottom_left_enclosures = [
+            Key("龰㇏", ["龰", "辶", "㇏"], (4,1)),
+            Key("乚", ["乚", "㇂"], (5,6))
+            ]
 
 def getPartEnd(decomp):
     if decomp[0] not in IDC:
@@ -48,23 +55,27 @@ def fixMiscChar(char, decomp):
         part = decomp[partStart:partEnd]
         part = double(part)
         decomp = decomp[:partStart] + part + decomp[partEnd:] 
-    """
+
     if "⿺" in decomp:
-        firstCompStart = decomp.index("⿺")
-        firstCompEnd = getPartEnd(decomp[firstCompStart:]) + 1
+        compStart = decomp.index("⿺")
+        compEnd = compStart + getPartEnd(decomp[compStart:])
 
-        firstComp = decomp[firstCompStart:firstCompEnd]
-        if firstComp[0] in "廴乚辶":
-            decomp = swap()
+        comp = decomp[compStart:compEnd]
 
-    
-    if "⿺" in decomp
-        check if first component is an enclosure: ie that fucker 㡭 on the left 
-        or 廴, 乚, 辶
-        if it is, SWAP!!!
-
-        if the first component has one of those fuckers as ITS br, then make the branches of ⿺ be (1) TL of first (2) BR of first (enclosure)
-    """
+        if comp[1] in "廴乚辶":
+            decomp = decomp[:compStart] + swapBranches(comp)
+        else:
+            compLeftStart = compStart+1
+            compLeftEnd = compLeftStart + getPartEnd(decomp[compLeftStart:])
+            compLeft = decomp[compLeftStart:compLeftEnd]
+            
+            try:
+                br = char_decomp.findBR(compLeft)
+                if br.coor in [(4,1), (5,6)]:
+                    comp = "x" + char_decomp.findTL(compLeft).char[0] + br.char[0]
+                    decomp = decomp[:compStart] + comp + decomp[compEnd:]
+            except Exception:
+                print(f"{char} blew up")
                 
     return decomp
 
@@ -95,8 +106,22 @@ def main():
         opfile.write("{\"character\":\"" + "㗊" + "\", \"decomposition\":\"" + "⿱吅吅" + "\"},\n")
     files.endList(OP_FILE)
 
+
+def swapBranches(decomp):
+    if len(decomp) <= 1:
+        print(f"ERROR! cannot swap the branches of {decomp}")
+        return
+    
+    leftPartEnd = getPartEnd(decomp[1]) + 1
+    leftPart = decomp[1:leftPartEnd]
+
+    rightPartEnd = leftPartEnd + getPartEnd(decomp[leftPartEnd:])
+    rightPart = decomp[leftPartEnd:rightPartEnd]
+
+    return decomp[0] + rightPart + leftPart
+
 if __name__ == "__main__":
     main()
-
+    #print(fixMiscChar("匙", "⿺是匕"))  
     
 
