@@ -28,7 +28,7 @@ def findBR(char):
     return findExtreme("r", char)
 
 def findExtreme(direction, char):
-    #aprint(f"hello decomping {char}")
+    #print(f"hello decomping {char}")
     key = matchKey(char, direction)
     if key != None:
         return key

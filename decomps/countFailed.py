@@ -38,11 +38,11 @@ def countFailed():
     
     failed = ""
 
-    # count_skipped = 0
-    # count_recorded = 0
+    count_skipped = 0
+    count_recorded = 0
 
     # for char in char_decomp.MK_CHARS:
-    #     print(f"hi this is char {count_recorded + count_skipped} {char}")
+    #     #print(f"hi this is char {count_recorded + count_skipped} {char}")
     #     try:
     #         char_decomp.findTL(char)
     #         count_recorded += 1
