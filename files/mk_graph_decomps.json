@@ -737,7 +737,7 @@
 {"character":"飽","once":["飠","包"],"radical":["人","丨","彐","乚","丶","丶","勹","巳"],"graphical":"人丨㇕二乚丶丶㇆㇒丨匚乚"},
 {"character":"鈔","once":["金","少"],"radical":["金","小","丿"],"graphical":"人一一丨一丷亅八丿"},
 {"character":"飢","once":["飠","几"],"radical":["人","丨","彐","乚","丶","丶","几"],"graphical":"人丨㇕二乚丶丶丿㇠"},
-{"character":"今","once":["亽","㇇"],"radical":["人","丶","㇇"],"graphical":"人丶㇇"},
+{"character":"今","once":["亽","丨"],"radical":["人","丶","㇇"],"graphical":"人丶丨"},
 {"character":"釣","once":["金","勺"],"radical":["金","勹","丶"],"graphical":"人一一丨一丷㇆㇒丶"},
 {"character":"逾","once":["辶","俞"],"radical":["辶","人","一","月","刂"],"graphical":"丶㇆㇝人一冂二亅丨"},
 {"character":"銅","once":["金","同"],"radical":["金","冂","一","口"],"graphical":"人一一丨一丷冂一口"},
@@ -5509,5 +5509,9 @@
 {"character":"𢎨","once":["弔"],"radical":["弓","丨","㇒"],"graphical":"匚㇉丨"},
 {"character":"弔","once":["弔"],"radical":["弓","丨","㇒"],"graphical":"匚㇉丨"},
 {"character":"丱","once":["丩"],"radical":["丱"],"graphical":"丨"},
-{"character":"声","once":["士","厂"],"radical":["士","丨","No glyph available","丨"],"graphical":"士厂"}
+{"character":"声","once":["士","厂"],"radical":["士","丨","No glyph available","丨"],"graphical":"士厂"},
+{"character":"令","once":["亽","龴"],"radical":["人","丶","龴"],"graphical":"人丶龴"},
+{"character":"司","once":["㇆","𠮛"],"radical":["㇆","一","口"],"graphical":"㇆一口"},
+{"character":"𠮛","once":["一","口"],"radical":["一","口"],"graphical":"一口"},
+{"character":"卩","once":["丨","㇆"],"radical":["卩"],"graphical":"丨㇆"}
 ]

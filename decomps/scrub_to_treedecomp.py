@@ -53,6 +53,10 @@ def fixMiscChar(char, decomp):
     if char == "几": decomp = "x儿儿"
     if char == "平": decomp = "x干干"
     if char == "干": decomp = "⿱一丨"
+    if char == "才": decomp = "⿻一亅"
+    if char == "命": decomp = "⿱𠆢㇆"
+    if char == "金": decomp = "⿱人x一一"
+    if char == "斗": decomp = "x⺀丨"
 
     if "⿹" in decomp and "灬" not in decomp:
         partStart = decomp.index("⿹")
