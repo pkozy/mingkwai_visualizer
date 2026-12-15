@@ -2198,7 +2198,7 @@
 {"character":"澀","once":["氵","歰"],"radical":["氵","歰"],"graphical":"⺀㇀歰"},
 {"character":"尉","once":["Noglyphavailable","寸"],"radical":["尸","示","寸"],"graphical":"丨匚二亅八𠂇亅丶"},
 {"character":"壁","once":["辟","土"],"radical":["尸","口","辛","土"],"graphical":"丨匚口一丶丷一一丨一丨一"},
-{"character":"艮","once":["𢀳","Noglyphavailable"],"radical":["艮"],"graphical":"丨㇕二𧘇"},
+{"character":"艮","once":["𧘇"],"radical":["艮"],"graphical":"丨㇕二𧘇"},
 {"character":"召","once":["刀","口"],"radical":["刀","口"],"graphical":"㇆丿口"},
 {"character":"犀","once":["Noglyphavailable","牛"],"radical":["尸","氺","牛"],"graphical":"丨匚亅丶㇀冫二丨㇒"},
 {"character":"巳","once":["尸","乚"],"radical":["巳"],"graphical":"丨匚乚"},
@@ -5505,5 +5505,9 @@
 {"character":"㐄","once":["十","Noglyphavailable"],"radical":["十","㇗","丨"],"graphical":"一丨㇗丨"},
 {"character":"𧰨","once":["勿"],"radical":["勹"],"graphical":"㇒亅"},
 {"character":"囬","once":["囗","Noglyphavailable"],"radical":["囗","Noglyphavailable","二"],"graphical":"冂一丨二"},
-{"character":"冫","once":["丶","㇀"],"radical":["冫"],"graphical":"丶㇀"}
+{"character":"冫","once":["丶","㇀"],"radical":["冫"],"graphical":"丶㇀"},
+{"character":"𢎨","once":["弔"],"radical":["弓","丨","㇒"],"graphical":"匚㇉丨"},
+{"character":"弔","once":["弔"],"radical":["弓","丨","㇒"],"graphical":"匚㇉丨"},
+{"character":"丱","once":["丩"],"radical":["丱"],"graphical":"丨"},
+{"character":"声","once":["士","厂"],"radical":["士","丨","No glyph available","丨"],"graphical":"士厂"}
 ]
