@@ -128,7 +128,7 @@ def handleQuestionAtExtreme(candidate, tree_decomp, extreme, direction):
 def cleanDecompToList(decomp, charsToRemove=""):
     clean = []
     for c in decomp:
-        if c not in IDC and c not in charsToRemove and (c != "Noglyphavailable" or c!= "No glyph available"):
+        if c not in IDC and c not in charsToRemove and c != "Noglyphavailable":
             clean.append(c)
     return clean
 
