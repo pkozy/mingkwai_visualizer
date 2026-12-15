@@ -5503,5 +5503,6 @@
 {"character":"𠁣","once":["丨","彐"],"radical":["丨","彐"],"graphical":"丨㇕二"},
 {"character":"𠃛","once":["彐","丨"],"radical":["彐","丨"],"graphical":"彐丨"},
 {"character":"㐄","once":["十","Noglyphavailable"],"radical":["十","㇗","丨"],"graphical":"一丨㇗丨"},
-{"character":"𧰨","once":["勿"],"radical":["勹"],"graphical":"㇒亅"}
+{"character":"𧰨","once":["勿"],"radical":["勹"],"graphical":"㇒亅"},
+{"character":"囬","once":["囗","Noglyphavailable"],"radical":["囗","Noglyphavailable","二"],"graphical":"冂一丨二"}
 ]
