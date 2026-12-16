@@ -38,6 +38,9 @@ def double(decomp):
     return decomp + decomp[1:leftEnd]
 
 def fixMiscChar(char, decomp):
+
+    if char == "羣": print("HELLOOO")
+
     if char == "然": decomp = "⿰⺈犬灬"
     if char == "全": decomp = "⿱𠆢玉"
     if char == "犭": decomp = "⿻？？"
@@ -57,6 +60,11 @@ def fixMiscChar(char, decomp):
     if char == "命": decomp = "⿱𠆢㇆"
     if char == "金": decomp = "⿱人x一一"
     if char == "斗": decomp = "x⺀丨"
+    if char == "華": decomp = "⿱艹x十十"
+    if char == "乎": decomp = "x㇒亅"
+    if char == "聿": decomp = "⿱肀十"
+    if char == "州": decomp = "⿻㇒川"
+    if char == "升": decomp = "⿻㇒丨"
 
     if "⿹" in decomp and "灬" not in decomp:
         partStart = decomp.index("⿹")
@@ -92,6 +100,8 @@ def main():
     with open(MK_CHARS_FILE, 'r') as mkfile:
         MK_CHARS = mkfile.read()
 
+
+    print(f"羣 in mkchars: {"羣" in MK_CHARS}")
     with open(IN_FILE, 'r') as infile:
         elements = json.load(infile)
         ## incorrect decomps ##

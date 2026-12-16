@@ -36,17 +36,20 @@ def findExtreme(direction, char):
     tree_decomp = findTreeDecomp(char)
     
     if tree_decomp == None:
+        #print("tree decomp None")
         if char not in MK_CHARS: 
         # the error SHOULD come from the fact that its not an MKchar. if that isnt it, something weird is up
             print(f"hi wtf {char}")
             #commenting this out bc i think we have everything we need in mk_dict
             #updateTreeDecomps(char) 
         else:
-            tree_decomp = decompose_graphically.decompGraph(char)
+            tree_decomp = findGraphicalDecomp(char)
         #raise Exception("invalid char: " + char)
 
+    #print(tree_decomp)
     # SINGLE QUESTION MARK #
     if tree_decomp == "？":
+        #print("tree decomp single ?")
         return handleSingleQuestion(char, direction)
 
     # NOT SINGLE Q MARK, GET EXTREME #
@@ -88,6 +91,7 @@ To handle question marks at the extremes
         - else, error
 """
 def handleQuestionAtExtreme(candidate, tree_decomp, extreme, direction):
+    #print("hi there")
     decomp_once = findOnceDecomp(candidate)
 
     if direction == "l":

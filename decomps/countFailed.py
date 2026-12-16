@@ -66,7 +66,7 @@ def countFailed():
         try:
             char_decomp.findBR(char)
             count_recorded += 1
-        except KeyNotFoundException:
+        except (KeyNotFoundException, RecursionError) as e:
             failed += char
             count_skipped += 1
 
