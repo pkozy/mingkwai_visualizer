@@ -78,11 +78,22 @@ def on_ME_click(e, i):
     xcoor = BORDER + CURSOR * step
     ycoor = BORDER
 
-    canvas.create_text(xcoor, ycoor, text=i, font=("TkDefaultFont", FONT_SIZE))
+    canvas.create_text(xcoor, ycoor, text=i, tags = "printed_char", font=("TkDefaultFont", FONT_SIZE))
 
     CURSOR += 1
 
-    on_reset_click()
+    global numClicked, toFind
+
+    clicked_keys = [getKey(toFind[0]), getKey(toFind[1])]
+
+    for key in clicked_keys:
+        if key != None:
+            changeColorButton(key)
+
+    numClicked = 0
+    toFind = [(0,0),(0,0)]
+
+    canvas.delete("ME_char")
     
 
 def makeKey(xcoor, ycoor, x, y, char):    
@@ -90,6 +101,7 @@ def makeKey(xcoor, ycoor, x, y, char):
                               xcoor + KEY_RAD, ycoor + KEY_RAD, fill="black", tags = (str(x),str(y), f"key_{x}_{y}"))
     text = canvas.create_text(xcoor, ycoor, text=char, fill="white", font=("TkDefaultFont", FONT_SIZE // 2), tags = (str(x), str(y)))                          
     canvas.tag_bind(button, "<Button-1>", lambda e, i=button: on_key_click(e, i))
+    canvas.tag_bind(text, "<Button-1>", lambda e, i=button: on_key_click(e, i))
 
 def on_key_click(event, item):
     global numClicked, toFind
@@ -179,6 +191,7 @@ def on_reset_click():
     toFind = [(0,0),(0,0)]
 
     canvas.delete("ME_char")
+    canvas.delete("printed_char")
 
 def getKey(key_tag):
     if key_tag != (0,0):
