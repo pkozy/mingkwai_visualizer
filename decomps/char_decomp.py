@@ -91,7 +91,7 @@ To handle question marks at the extremes
         - else, error
 """
 def handleQuestionAtExtreme(candidate, tree_decomp, extreme, direction):
-    #print("hi there")
+    #print(f"hi there {candidate}")
     decomp_once = findOnceDecomp(candidate)
 
     if direction == "l":
@@ -100,7 +100,9 @@ def handleQuestionAtExtreme(candidate, tree_decomp, extreme, direction):
 
     while decomp_once[extremeIndex] != candidate:
         impossible = cleanDecompToList(tree_decomp, extreme)
+        #print(f"impossible:{impossible}")
         clean_decomp_once = cleanDecompToList(decomp_once, impossible)
+        #print(f"clean_decomp_once: {clean_decomp_once}")
 
         if not clean_decomp_once: ## if empty
             """ just try matching graphs to one of the keys """
