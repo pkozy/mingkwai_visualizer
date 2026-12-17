@@ -12,6 +12,7 @@ if key_dir not in sys.path:
 
 from key import getChar
 from TBhash import getPossibleChars
+from countFailed import sortByFrequency
 
 root = tk.Tk()
 
@@ -128,6 +129,7 @@ def on_key_click(event, item):
 
 def printChar(tl, br):
     possibleChars = getPossibleChars(tl, br)
+    possibleChars = sortByFrequency(possibleChars)
     magicEye(possibleChars[0:8])
 
 def changeColorButton(item):

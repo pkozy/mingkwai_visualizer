@@ -125,6 +125,9 @@ def fixMiscChar(char, decomp):
     if char == "兆": decomp = "⿻儿儿"
     if char == "弱": decomp = "⿰⿹弓弓⿹弓弓"
     if char == "廌": decomp = "⿸鹿灬"
+    if char == "子": decomp = "⿻了了"
+    if char == "气": decomp = "⿱𠂉㇂"
+    if char == "月": decomp = "⿵冂月"
 
     if "⿹" in decomp and "灬" not in decomp:
         decomp = handleTRenlcosure(char, decomp)
