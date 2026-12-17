@@ -27,7 +27,7 @@ def getPartEnd(decomp):
     
 
 
-## for idc ⿹
+## for idc ⿹⿵. expects starting idc
 def double(decomp):
     # index of when right branch begins
     leftEnd = getPartEnd(decomp[1:]) + 1 
@@ -37,9 +37,61 @@ def double(decomp):
 
     return decomp + decomp[1:leftEnd]
 
-def fixMiscChar(char, decomp):
 
-    if char == "羣": print("HELLOOO")
+def handleTRenlcosure(char, decomp):
+    partStart = decomp.index("⿹")
+    partEnd = getPartEnd(decomp[partStart:])+1
+    part = decomp[partStart:partEnd]
+    part = double(part)
+    return decomp[:partStart] + part + decomp[partEnd:] 
+
+def handleBLenclosure(char, decomp):
+    compStart = decomp.index("⿺")
+    compEnd = compStart + getPartEnd(decomp[compStart:])
+    comp = decomp[compStart:compEnd]
+
+    if comp[1] in "廴乚辶":
+        return decomp[:compStart] + swapBranches(comp)
+    else:
+        # getting the left branch of comp
+        compLeftStart = compStart+1
+        compLeftEnd = compLeftStart + getPartEnd(decomp[compLeftStart:])
+        compLeft = decomp[compLeftStart:compLeftEnd]
+        
+        try:
+            br = char_decomp.findBR(compLeft)
+            if br.coor in [(4,1), (5,6)]: # if BR is in 廴乚辶
+                comp = "x" + char_decomp.findTL(compLeft).char[0] + br.char[0]
+                return decomp[:compStart] + comp + decomp[compEnd:]
+        except Exception:
+            print(f"{char} blew up in handleBLenclosure")
+        return decomp
+
+# if the left branch of ⿵ is not an enclosure key, double it
+def handleUpperEnclosure(char, decomp):
+    compStart = decomp.index("⿵")
+    compEnd = compStart + getPartEnd(decomp[compStart:])
+    comp = decomp[compStart:compEnd]
+
+    if comp[1] not in "門鬥几冂":
+        # getting the left branch of comp
+        compLeftStart = compStart+1
+        compLeftEnd = compLeftStart + getPartEnd(decomp[compLeftStart:])
+        compLeft = decomp[compLeftStart:compLeftEnd]
+        
+        try:
+            tl = char_decomp.findTL(compLeft)
+            if tl.coor not in [(1,10), (2,8), (2,12)]: # if TL isnt in 門鬥几冂
+                comp = double(comp)
+                return decomp[:compStart] + comp + decomp[compEnd:]
+        except Exception:
+            print(f"{char} blew up in handleUpperEnclosure")
+    
+    return decomp
+
+def fixMiscChar(char, decomp):
+    if char == "臧":
+        printing = True 
 
     if char == "然": decomp = "⿰⺈犬灬"
     if char == "全": decomp = "⿱𠆢玉"
@@ -66,34 +118,19 @@ def fixMiscChar(char, decomp):
     if char == "州": decomp = "⿻㇒川"
     if char == "升": decomp = "⿻㇒丨"
     if char == "匀": decomp = "x勹勹"
+    if char == "為": decomp = "⿱爫灬"
+    if char == "爪": decomp = "x⺁㇂"
+    if char == "罔": decomp = "⿵冂⿱一亡"
+    if char == "贏": decomp = "⿱吂⿲月貝几"
 
     if "⿹" in decomp and "灬" not in decomp:
-        partStart = decomp.index("⿹")
-        partEnd = getPartEnd(decomp[partStart:])+1
-        part = decomp[partStart:partEnd]
-        part = double(part)
-        decomp = decomp[:partStart] + part + decomp[partEnd:] 
+        decomp = handleTRenlcosure(char, decomp)
 
     if "⿺" in decomp:
-        compStart = decomp.index("⿺")
-        compEnd = compStart + getPartEnd(decomp[compStart:])
+        decomp = handleBLenclosure(char, decomp)
 
-        comp = decomp[compStart:compEnd]
-
-        if comp[1] in "廴乚辶":
-            decomp = decomp[:compStart] + swapBranches(comp)
-        else:
-            compLeftStart = compStart+1
-            compLeftEnd = compLeftStart + getPartEnd(decomp[compLeftStart:])
-            compLeft = decomp[compLeftStart:compLeftEnd]
-            
-            try:
-                br = char_decomp.findBR(compLeft)
-                if br.coor in [(4,1), (5,6)]:
-                    comp = "x" + char_decomp.findTL(compLeft).char[0] + br.char[0]
-                    decomp = decomp[:compStart] + comp + decomp[compEnd:]
-            except Exception:
-                print(f"{char} blew up")
+    if "⿵" in decomp:
+        decomp = handleUpperEnclosure(char, decomp)
                 
     return decomp
 
