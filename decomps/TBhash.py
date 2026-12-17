@@ -8,7 +8,7 @@ import files
 
 from key import getChar
 
-NUM_CHARS = 3000
+NUM_CHARS = 5000
 tbPath = "../files/TBscrub.json"
 tlPath = "../files/TLscrub.json"
 brPath = "../files/BRscrub.json"
@@ -74,6 +74,6 @@ def intersect(str1, str2):
     return op
 
 if __name__ == "__main__":
-    #genTables()
+    genTables()
     
 
